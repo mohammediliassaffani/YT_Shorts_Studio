@@ -8,10 +8,11 @@
 - `.agents/agents/` -> 7 specialist subagents (indexed below)
 - `.agents/skills/` -> 16 installed skills (indexed below)
 - `.agents/mcp_config.json` -> Local MCP servers (`ffmpeg`, `yt-dlp`, `youtube-api` disabled)
-- `memory-bank/` -> `active_context.md`, `characters_registry.md`
+- `memory-bank/` -> `active_context.md`, `characters_registry.md`, `api_spend_log.json` ($10 active API credit ledger)
 - `scripts/yt_shorts_pipeline.py` -> CLI: `new-episode`, `estimate`, `stitch` (`--captions`, `--music`)
+- `scripts/generate_refs_api.py` -> Approval-gated Nano Banana 3 API image generator (`--dry-run` default, `--confirm` required, defaults to `04_api_generated/images/`, logs spend)
 - `00_SHARED_ASSETS/` -> `characters_library/`, `style_references/`, `music/`, `sfx/`, `fonts/`
-- `01_EPISODES/` -> One folder per Short (`00_prompts/`, `01_refs/`, `02_raw_clips/`, `03_export/`)
+- `01_EPISODES/` -> One folder per Short (`00_prompts/`, `01_refs/`, `02_raw_clips/`, `03_export/`, `04_api_generated/{images,videos}/`)
 
 ## Specialist Subagents (7 in `.agents/agents/`)
 | Agent | Model | Role |

@@ -4,7 +4,22 @@ description: "Hard budget protection for the $100 Google Cloud / Gemini API cred
 ---
 # 01 - Budget Guard ($100 API Credit Protection)
 
-1. **Default spend is `$0.00`.** Never call paid Gemini video/image API endpoints (`gemini-omni-1.2-flash`, `genie-4`, etc.) automatically inside loops, tests, or autonomous agent runs.
+## Free-First & Explicit API Approval Gate (MANDATORY)
+
+1. **ALWAYS default to `$0` free workflows** (Google AI Studio UI / Google Flow / Colab Pro) unless the user explicitly orders API generation (e.g., `"generate via API"` / `"khdem b API"`).
+2. **Mandatory Dry-Run -> Quote -> STOP -> Confirm Workflow:** When the user explicitly requests API generation, ALWAYS run:
+   ```powershell
+   .\.venv\Scripts\python.exe scripts\generate_refs_api.py --episode <EP_NAME> ... --dry-run
+   ```
+   first, display the exact cost quote (`$0.0336/image` for Nano Banana 3) + cumulative spend + remaining balance out of the **`$10.00` active API credit slice** (`memory-bank/api_spend_log.json`), and **STOP** to ask for the user's explicit confirmation before running with `--confirm`.
+3. **Never bypass the gate:** Never run `scripts/generate_refs_api.py --confirm` autonomously or in loops/tests.
+4. **Dedicated API Output Isolation:** Route all paid API-generated media by default into per-episode `04_api_generated/` subfolders (auto-created if missing), separate from manual free-UI folders (`01_refs/`, `02_raw_clips/`):
+   - Images -> `01_EPISODES/<EP_NAME>/04_api_generated/images/`
+   - Videos -> `01_EPISODES/<EP_NAME>/04_api_generated/videos/`
+
+## Core Budget Rules
+
+1. **Default spend is `$0.00`.** Never call paid Gemini video/image API endpoints (`gemini-omni-1.2-flash`, `gemini-nano-banana-3`, `genie-4`, etc.) automatically inside loops, tests, or autonomous agent runs.
 2. **Use Antigravity's Google AI Pro quota** for all coding, prompting, memory updates, and local FFmpeg/Whisper automation (does not spend the $100 API credits).
 3. **Zero-Waste Tool Routing Order:**
    - **Images / Character Sheets:** Google AI Studio -> **Nano Banana 3** (Pro daily quota, $0).
