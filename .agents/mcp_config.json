@@ -1,0 +1,60 @@
+{
+  "mcpServers": {
+    "ffmpeg": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@ash_j1997/ffmpeg-mcp-server@latest"
+      ],
+      "enabledTools": [
+        "ffmpeg_doctor",
+        "media_probe",
+        "media_convert",
+        "reformat_aspect_ratio",
+        "trim_media",
+        "trim_silence",
+        "concat_media",
+        "extract_audio",
+        "normalize_audio",
+        "burn_subtitles",
+        "mux_media",
+        "extract_thumbnail"
+      ]
+    },
+    "yt-dlp": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "@kevinwatt/yt-dlp-mcp@latest"
+      ],
+      "env": {
+        "YTDLP_IGNORE_CONFIG": "1",
+        "YTDLP_DEFAULT_SUBTITLE_LANG": "en"
+      },
+      "enabledTools": [
+        "ytdlp_search_videos",
+        "ytdlp_get_video_metadata",
+        "ytdlp_get_video_metadata_summary",
+        "ytdlp_download_transcript",
+        "ytdlp_get_video_comments_summary"
+      ]
+    },
+    "youtube-api": {
+      "disabled": true,
+      "command": "cmd",
+      "args": [
+        "/c",
+        "npx",
+        "-y",
+        "zubeid-youtube-mcp-server"
+      ],
+      "env": {
+        "YOUTUBE_API_KEY": "YOUR_FREE_RESTRICTED_YT_DATA_V3_KEY"
+      }
+    }
+  }
+}
