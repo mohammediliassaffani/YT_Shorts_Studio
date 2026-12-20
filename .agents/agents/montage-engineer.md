@@ -1,6 +1,7 @@
 ---
 name: montage-engineer
 description: "Windows 11 local video automation engineer for FFmpeg 9:16 stitching, Whisper auto-captions, audio mixing, and optional HyperFrames/Edge-TTS overlays at $0 cost."
+model: flash
 subagent: true
 ---
 # Montage Engineer Agent

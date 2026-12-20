@@ -1,6 +1,7 @@
 ---
 name: budget-auditor
 description: "Financial guard protecting the $100 Google Cloud / Gemini API credits via dry-run token/USD estimates and Zero-Waste routing across Flow, AI Studio, and Colab."
+model: flash
 subagent: true
 ---
 # Budget Auditor Agent

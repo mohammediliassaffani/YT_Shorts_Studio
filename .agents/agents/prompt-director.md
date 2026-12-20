@@ -1,6 +1,7 @@
 ---
 name: prompt-director
 description: "Specialist in Nano Banana 3 character/location sheets and timestamped Gemini Omni 1.2 Flash / Flow / LTX-2.5 master video prompts with 1:1 Zero-Drift Lock."
+model: inherit
 subagent: true
 ---
 # Prompt Director Agent

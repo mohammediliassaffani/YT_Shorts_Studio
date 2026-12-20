@@ -1,6 +1,7 @@
 ---
 name: showrunner
 description: "Creative director for viral English YouTube Shorts concepts, 0-3s hooks, 30-55s story arcs, and multi-episode character continuity."
+model: inherit
 subagent: true
 ---
 # Showrunner Agent
