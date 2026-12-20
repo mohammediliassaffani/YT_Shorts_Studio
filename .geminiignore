@@ -1,0 +1,122 @@
+# ==============================================================================
+# .geminiignore - YT_Shorts_Studio FinOps & Context Optimization
+# Managed via .agents/skills/geminiignore-finops/SKILL.md
+# Keeps source code, prompts, memory-bank, and config blueprints visible while
+# excluding heavy media assets, virtualenvs, caches, and binary noise.
+# ==============================================================================
+
+# 1. YT_SHORTS_STUDIO HEAVY MEDIA & OUTPUT DIRECTORIES
+# (01_EPISODES/*/00_prompts/ stays visible for prompt_pack.md authoring)
+00_SHARED_ASSETS/
+01_EPISODES/*/01_refs/
+01_EPISODES/*/02_raw_clips/
+01_EPISODES/*/03_export/
+
+# 2. SYSTEM & EDITOR NOISE (WINDOWS 11 / IDES)
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+.idea/
+*.iml
+.history/
+
+# 3. DEPENDENCIES, ENVIRONMENTS & LOCK FILES
+.venv/
+venv/
+env/
+node_modules/
+.env
+.env.*
+!.env.example
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+poetry.lock
+uv.lock
+
+# 4. BUILD & RENDER OUTPUTS
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+
+# 5. CACHES & TOOL METADATA
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.vite/
+.turbo/
+.tsbuildinfo
+.eslintcache
+
+# 6. BINARY & RICH MEDIA ASSETS (PREVENT VISION/MULTIMODAL TOKEN BLOAT)
+# Video
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
+*.gif
+# Audio
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+*.ogg
+*.mka
+# Images (SVG intentionally kept as text)
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.ico
+*.bmp
+*.tif
+*.tiff
+*.psd
+*.fig
+# Fonts, Documents & Archives
+*.woff
+*.woff2
+*.ttf
+*.otf
+*.pdf
+*.zip
+*.tar.gz
+*.7z
+*.rar
+
+# 7. LOCAL DATABASES, LOGS, MODEL WEIGHTS & COMPILED BINARIES
+*.log
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+*.pt
+*.pth
+*.bin
+*.onnx
+*.safetensors
+*.exe
+*.dll
+*.so
+*.dylib
+*.class
+*.jar
+*.apk
+*.ipa
+*.js.map
+*.css.map
