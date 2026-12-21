@@ -569,7 +569,7 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
             "height": height,
             "frames": args.frames,
             "seed": args.seed,
-            "ref_image": copied_ref_names[0] if copied_ref_names else None,
+            "ref_image_filename": copied_ref_names[0] if copied_ref_names else None,
         }
     else:
         submit_payload = {

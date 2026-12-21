@@ -6,7 +6,7 @@
 - `.geminiignore` -> FinOps context guard (excludes `00_SHARED_ASSETS/`, episode media/exports, `.venv/`, binaries)
 - `.agents/rules/` -> Active constraints (`01-budget-guard`, `02-windows-ffmpeg`, `03-prompt-standards`, `04-editing-style`)
 - `.agents/agents/` -> 7 specialist subagents (indexed below)
-- `.agents/skills/` -> 16 installed skills (indexed below)
+- `.agents/skills/` -> 17 installed skills (indexed below)
 - `.agents/mcp_config.json` -> Local MCP servers (`ffmpeg`, `yt-dlp`, `youtube-api` disabled)
 - `memory-bank/` -> `active_context.md`, `characters_registry.md`, `api_spend_log.json` ($10 active API credit ledger)
 - `scripts/yt_shorts_pipeline.py` -> CLI: `new-episode`, `estimate`, `stitch` (`--captions`, `--music`)
@@ -26,10 +26,11 @@
 | `retention-packaging-analyst` | flash | 0-3s hooks, end-to-start loops, Shorts safe zones, high-RPM English & analytics |
 | `compliance-policy-auditor` | flash | Pre-publish YPP gatekeeper: originality, GenAI disclosure labels, music carve-outs |
 
-## Installed Skills (16 in `.agents/skills/`)
+## Installed Skills (17 in `.agents/skills/`)
 | Skill | Category | Purpose |
 | :--- | :--- | :--- |
 | `yt-shorts-director` | Core Studio | Generate full English Short pack, scaffold episode, write `prompt_pack.md` |
+| `produce-colab-short` | Core Studio | End-to-end Shorts orchestrator: Crew -> L4 FLUX.2 -> A100 LTX-2.5 -> FFmpeg NVENC |
 | `montage-short` | Core Studio | Assemble `02_raw_clips/` into 1080x1920 9:16 Short via local FFmpeg ($0) |
 | `update-memory` | Core Studio | Refresh `STUDIO_MAP.md`, `active_context.md`, and `characters_registry.md` |
 | `viral-youtube-shorts` | Strategy/SEO | Shorts scripts, 0-3s VVSA hooks, flop diagnostics, Creator Pool & RPM math |
@@ -49,5 +50,4 @@
 ## Episodes Tracker
 | Episode ID | Style | Status | Path |
 | :--- | :--- | :--- | :--- |
-| `EP01_penguin_mint_tea` | 3D Animation | PROMPTS_READY | `01_EPISODES/EP01_penguin_mint_tea/` |
 <!-- EPISODE_ROWS_END -->
