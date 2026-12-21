@@ -11,6 +11,7 @@
 - `memory-bank/` -> `active_context.md`, `characters_registry.md`, `api_spend_log.json` ($10 active API credit ledger)
 - `scripts/yt_shorts_pipeline.py` -> CLI: `new-episode`, `estimate`, `stitch` (`--captions`, `--music`)
 - `scripts/generate_refs_api.py` -> Approval-gated Nano Banana 3 API image generator (`--dry-run` default, `--confirm` required, defaults to `04_api_generated/images/`, logs spend)
+- `scripts/colab_router.py` -> Approval-gated Colab Pro LTX-2.5 bridge (`--dry-run` default, `--confirm` required, `--check`, `--shutdown` after batch to save CU, outputs to `04_api_generated/videos/`)
 - `00_SHARED_ASSETS/` -> `characters_library/`, `style_references/`, `music/`, `sfx/`, `fonts/`
 - `01_EPISODES/` -> One folder per Short (`00_prompts/`, `01_refs/`, `02_raw_clips/`, `03_export/`, `04_api_generated/{images,videos}/`)
 

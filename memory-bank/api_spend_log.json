@@ -1,5 +1,41 @@
 {
   "credit_slice_usd": 10.0,
   "total_spent_usd": 0.0,
-  "calls": []
+  "calls": [
+    {
+      "timestamp": "2026-12-21T00:50:58Z",
+      "episode": "EP01_penguin_mint_tea",
+      "model": "ltx-2.5-distilled-fp8-colab-a100",
+      "provider": "colab_pro_gdrive_bridge",
+      "clip": "test_ltx25",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.2-0.5",
+      "resolution": "576x1024",
+      "frames": 49,
+      "seed": 42,
+      "job_id": "3028ebc2243747d5ba1073961a454450",
+      "outputs": [
+        "01_EPISODES/EP01_penguin_mint_tea/04_api_generated/videos/colab_ltx25_EP01_penguin_mint_tea_clip_01_3028eb.mp4"
+      ]
+    },
+    {
+      "timestamp": "2026-12-21T01:08:50Z",
+      "episode": "EP01_penguin_mint_tea",
+      "media_type": "image",
+      "model": "flux2-klein-4b-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "test_flux2",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "resolution": "768x1344",
+      "steps": 4,
+      "seed": 42,
+      "job_id": "6cd20cedf2784756a253a7de98d2526d",
+      "outputs": [
+        "01_EPISODES/EP01_penguin_mint_tea/04_api_generated/images/colab_flux2_EP01_penguin_mint_tea_test_flux2_6cd20c.png"
+      ]
+    }
+  ]
 }
