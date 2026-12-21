@@ -30,7 +30,7 @@
 | Skill | Category | Purpose |
 | :--- | :--- | :--- |
 | `yt-shorts-director` | Core Studio | Generate full English Short pack, scaffold episode, write `prompt_pack.md` |
-| `produce-colab-short` | Core Studio | End-to-end Shorts orchestrator: Crew -> L4 FLUX.2 -> A100 LTX-2.5 -> FFmpeg NVENC |
+| `produce-colab-short` | Core Studio | Universal Short orchestrator: Phase 0 Selector -> L4 FLUX 3 -> A100 LTX-2.5 -> NVENC |
 | `montage-short` | Core Studio | Assemble `02_raw_clips/` into 1080x1920 9:16 Short via local FFmpeg ($0) |
 | `update-memory` | Core Studio | Refresh `STUDIO_MAP.md`, `active_context.md`, and `characters_registry.md` |
 | `viral-youtube-shorts` | Strategy/SEO | Shorts scripts, 0-3s VVSA hooks, flop diagnostics, Creator Pool & RPM math |
@@ -50,4 +50,5 @@
 ## Episodes Tracker
 | Episode ID | Style | Status | Path |
 | :--- | :--- | :--- | :--- |
+| `TEST01_three_friends_street` | Realistic/Cinematic | EXPORTED | `01_EPISODES/TEST01_three_friends_street/` |
 <!-- EPISODE_ROWS_END -->

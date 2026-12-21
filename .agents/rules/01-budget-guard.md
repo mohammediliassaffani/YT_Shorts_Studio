@@ -21,7 +21,7 @@ description: "Hard budget protection for the $100 Google Cloud / Gemini API cred
 
 1. **Default to `$0` manual/free workflows first;** use `scripts/colab_router.py` ONLY when the user explicitly asks to generate via Colab:
    - `--type video` (default): **LTX-2.5 Distilled FP8 on Colab Pro A100** (`endpoint_video.json` -> `01_EPISODES/<EP_NAME>/04_api_generated/videos/`).
-   - `--type image`: **FLUX.2 [klein] 4B (Apache 2.0, 4-step) on Colab Pro L4 24GB** (`endpoint_image.json` -> `01_EPISODES/<EP_NAME>/04_api_generated/images/`).
+   - `--type image`: **FLUX 3 Image Klein (16-step, up to 10 refs) on Colab Pro L4 24GB** (`endpoint_image.json` -> `01_EPISODES/<EP_NAME>/04_api_generated/images/`).
 2. **Mandatory Dry-Run -> Approve -> Confirm:** ALWAYS run `python scripts/colab_router.py --type <video|image> ...` (defaults to `--dry-run`, `$0.00` GCP API) first and wait for explicit user approval before running with `--confirm`.
 3. **Mandatory Shutdown Reminder:** After a Colab batch finishes, ALWAYS remind/ask the user to run `python scripts/colab_router.py --type <video|image> --shutdown` so Colab executes `runtime.unassign()` and stops consuming Compute Units immediately.
 

@@ -5,7 +5,7 @@ Approval-Gated Google Colab Pro Router — Video & Image (YT_Shorts_Studio)
 Connects C:\\YT_Shorts_Studio to the on-demand Google Colab Pro servers via
 Google Drive Bridge using Python 3 standard library only (zero pip installs):
   - `--type video` (default): LTX-2.5 Distilled FP8 on Colab Pro A100
-  - `--type image`:           FLUX.2 [klein] 4B (Apache 2.0, 4-step) on Colab Pro L4 24GB
+  - `--type image`:           FLUX 3 Image Klein (16-step, up to 10 refs) on Colab Pro L4 24GB
 
 Safety guarantees:
   - SAFE BY DEFAULT: generation exits after printing a cost/budget quote
@@ -65,11 +65,11 @@ MEDIA_CONFIG: dict[str, dict[str, Any]] = {
     },
     "image": {
         "endpoint_file": "endpoint_image.json",
-        "notebook": "YT_Shorts_FLUX2_Server.ipynb",
+        "notebook": "YT_Shorts_FLUX3_Server.ipynb",
         "notebook_hint": "on Colab L4",
         "gpu_label": "Colab Pro L4",
-        "model_label": "FLUX.2 [klein] 4B (Apache 2.0, 4-step) on Colab Pro L4 24GB",
-        "model_id": "flux2-klein-4b-colab-l4",
+        "model_label": "FLUX 3 Image Klein (16-step, up to 10 refs) on Colab Pro L4 24GB",
+        "model_id": "flux3-image-klein-colab-l4",
         "provider": "colab_pro_gdrive_bridge_l4",
         "est_cu": "~0.01-0.05 CU",
         "est_cu_short": "~0.01-0.05",
@@ -79,7 +79,7 @@ MEDIA_CONFIG: dict[str, dict[str, Any]] = {
         "poll_interval": 2,
         "output_subdir": "images",
         "default_ext": ".png",
-        "quote_title": "Colab Pro FLUX.2 Image Router Quote",
+        "quote_title": "Colab Pro FLUX 3 Image Klein Router Quote",
     },
 }
 
@@ -506,6 +506,13 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
                 file=sys.stderr,
             )
             return 2
+        if media_type == "image" and len(args.ref_image) > 10:
+            print(
+                f"Error: --type image supports at most 10 --ref-image inputs "
+                f"(FLUX 3 Image Klein limit); received {len(args.ref_image)}.",
+                file=sys.stderr,
+            )
+            return 2
         for raw_ref in args.ref_image:
             candidate = Path(raw_ref.strip())
             if not candidate.is_file():
@@ -534,6 +541,14 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
 
     prompt_preview = prompt if len(prompt) <= 180 else prompt[:177] + "..."
     print(f"Prompt: {prompt_preview}")
+    if media_type == "video":
+        preview_ref_name = (
+            f"{episode}_{clip_stem}_{ref_images[0].name}" if ref_images else None
+        )
+        print(
+            f"Video payload fields: num_frames={args.frames}, "
+            f"ref_image_filename={preview_ref_name!r}"
+        )
 
     if not is_live:
         print(
@@ -567,7 +582,7 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
             "prompt": prompt,
             "width": width,
             "height": height,
-            "frames": args.frames,
+            "num_frames": args.frames,
             "seed": args.seed,
             "ref_image_filename": copied_ref_names[0] if copied_ref_names else None,
         }
@@ -625,15 +640,26 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
         status_lower = status_raw.lower()
         progress = status_resp.get("progress")
         msg = status_resp.get("message") or status_resp.get("stage")
+        used_ref_image = status_resp.get("used_ref_image")
+        actual_num_frames = status_resp.get("actual_num_frames")
         extras = []
         if progress is not None:
             extras.append(f"progress={progress}")
+        if used_ref_image is not None:
+            extras.append(f"used_ref_image={redact_secret(str(used_ref_image), token)}")
+        if actual_num_frames is not None:
+            extras.append(f"actual_num_frames={actual_num_frames}")
         if msg:
             extras.append(redact_secret(str(msg), token))
         suffix = f" ({', '.join(extras)})" if extras else ""
         print(f"  [{datetime.now().strftime('%H:%M:%S')}] status={status_raw}{suffix}")
 
         if status_lower in ("done", "completed", "succeeded"):
+            if used_ref_image is not None or actual_num_frames is not None:
+                print(
+                    f"Status telemetry: used_ref_image={used_ref_image!r}, "
+                    f"actual_num_frames={actual_num_frames!r}"
+                )
             break
         if status_lower in ("error", "failed"):
             err_detail = redact_secret(
@@ -698,7 +724,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
             "Approval-gated router for on-demand Google Colab Pro servers "
-            "(LTX-2.5 video on A100 / FLUX.2 [klein] 4B image on L4) via Google Drive Bridge "
+            "(LTX-2.5 video on A100 / FLUX 3 Image Klein on L4) via Google Drive Bridge "
             "(stdlib only)."
         )
     )
@@ -706,7 +732,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--type",
         choices=("video", "image"),
         default="video",
-        help="Target Colab server: 'video' (LTX-2.5 A100, default) or 'image' (FLUX.2 [klein] 4B L4).",
+        help="Target Colab server: 'video' (LTX-2.5 A100, default) or 'image' (FLUX 3 Image Klein L4).",
     )
 
     mode_group = parser.add_argument_group("Server control modes")
@@ -724,7 +750,7 @@ def build_parser() -> argparse.ArgumentParser:
     gen_group = parser.add_argument_group("Generation (dry-run by default)")
     gen_group.add_argument("--episode", help="Episode folder name under 01_EPISODES/.")
     gen_group.add_argument("--clip", help="Clip or image identifier (e.g. 01_hook or char_ref_01).")
-    gen_group.add_argument("--prompt", help="English LTX-2.5 or FLUX.2 prompt.")
+    gen_group.add_argument("--prompt", help="English LTX-2.5 or FLUX 3 Image Klein prompt.")
     gen_group.add_argument(
         "--width",
         type=int,
@@ -746,15 +772,15 @@ def build_parser() -> argparse.ArgumentParser:
     gen_group.add_argument(
         "--steps",
         type=int,
-        default=4,
-        help="Diffusion step count for --type image (default: 4).",
+        default=16,
+        help="Diffusion step count for --type image (default: 16 for FLUX 3 Image Klein).",
     )
     gen_group.add_argument("--seed", type=int, default=42, help="Random seed (default: 42).")
     gen_group.add_argument(
         "--ref-image",
         action="append",
         default=None,
-        help="Optional local reference image path (repeatable for --type image).",
+        help="Optional local reference image path (up to 10 repeatable refs for --type image; 1 max for --type video).",
     )
 
     safety_group = parser.add_argument_group("Safety gate")

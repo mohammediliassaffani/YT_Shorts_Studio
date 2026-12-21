@@ -1,4 +1,132 @@
 {
+  "credit_slice_usd": 10.0,
   "total_spent_usd": 0.0,
-  "calls": []
+  "calls": [
+    {
+      "timestamp": "2026-12-21T12:30:10Z",
+      "episode": "TEST01_three_friends_street",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "00_char_karim_master",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "resolution": "768x1344",
+      "steps": 16,
+      "seed": 42,
+      "job_id": "ad9d0bebf19240aabec0e21bfce61da4",
+      "outputs": [
+        "01_EPISODES/TEST01_three_friends_street/04_api_generated/images/colab_flux3_TEST01_three_friends_street_00_char_karim_master_ad9d0b.png"
+      ]
+    },
+    {
+      "timestamp": "2026-12-21T12:31:51Z",
+      "episode": "TEST01_three_friends_street",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "00_char_salma_master",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "resolution": "768x1344",
+      "steps": 16,
+      "seed": 42,
+      "job_id": "1ee75fb0e10a45d5919f6871a02a4b98",
+      "outputs": [
+        "01_EPISODES/TEST01_three_friends_street/04_api_generated/images/colab_flux3_TEST01_three_friends_street_00_char_salma_master_1ee75f.png"
+      ]
+    },
+    {
+      "timestamp": "2026-12-21T12:33:32Z",
+      "episode": "TEST01_three_friends_street",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "00_char_youssef_master",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "resolution": "768x1344",
+      "steps": 16,
+      "seed": 42,
+      "job_id": "e76f06390d8b4c7cb1af63a4e4d5444b",
+      "outputs": [
+        "01_EPISODES/TEST01_three_friends_street/04_api_generated/images/colab_flux3_TEST01_three_friends_street_00_char_youssef_master_e76f06.png"
+      ]
+    },
+    {
+      "timestamp": "2026-12-21T12:35:16Z",
+      "episode": "TEST01_three_friends_street",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "clip1_start_s42",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "resolution": "768x1344",
+      "steps": 16,
+      "seed": 42,
+      "job_id": "7f9ecbed3b9e4940800335e3296d637c",
+      "outputs": [
+        "01_EPISODES/TEST01_three_friends_street/04_api_generated/images/colab_flux3_TEST01_three_friends_street_clip1_start_s42_7f9ecb.png"
+      ]
+    },
+    {
+      "timestamp": "2026-12-21T12:36:59Z",
+      "episode": "TEST01_three_friends_street",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "clip1_start_s108",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "resolution": "768x1344",
+      "steps": 16,
+      "seed": 108,
+      "job_id": "224e73a5c22445b68dc8cfc2b270af17",
+      "outputs": [
+        "01_EPISODES/TEST01_three_friends_street/04_api_generated/images/colab_flux3_TEST01_three_friends_street_clip1_start_s108_224e73.png"
+      ]
+    },
+    {
+      "timestamp": "2026-12-21T13:29:23Z",
+      "episode": "TEST01_three_friends_street",
+      "media_type": "video",
+      "model": "ltx-2.5-distilled-fp8-colab-a100",
+      "provider": "colab_pro_gdrive_bridge_a100",
+      "clip": "01_banter_walk",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.2-0.5",
+      "resolution": "576x1024",
+      "frames": 241,
+      "seed": 42,
+      "job_id": "a6f23567c4d04903a7d5844c316fe3d4",
+      "outputs": [
+        "01_EPISODES/TEST01_three_friends_street/04_api_generated/videos/colab_ltx25_TEST01_three_friends_street_01_banter_walk_a6f235.mp4"
+      ]
+    },
+    {
+      "timestamp": "2026-12-21T13:36:07Z",
+      "episode": "TEST01_three_friends_street",
+      "media_type": "video",
+      "model": "ltx-2.5-distilled-fp8-colab-a100",
+      "provider": "colab_pro_gdrive_bridge_a100",
+      "clip": "02_laugh_punchline",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.2-0.5",
+      "resolution": "576x1024",
+      "frames": 121,
+      "seed": 42,
+      "job_id": "e5431347a66d42599c8b947357da2214",
+      "outputs": [
+        "01_EPISODES/TEST01_three_friends_street/04_api_generated/videos/colab_ltx25_TEST01_three_friends_street_02_laugh_punchline_e54313.mp4"
+      ]
+    }
+  ]
 }

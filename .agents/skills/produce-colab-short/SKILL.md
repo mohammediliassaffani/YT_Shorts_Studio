@@ -1,113 +1,123 @@
 ---
 name: produce-colab-short
-description: End-to-end YouTube Shorts orchestration using the full studio crew ($0), Colab Pro L4 (FLUX.2 [klein] 4B keyframes), Colab Pro A100 (LTX-2.5 video clips), and local FFmpeg NVENC montage.
+description: Universal multi-style, multi-character, multi-location YouTube Shorts orchestrator with Phase 0 Smart Engine Selector Gate, Colab Pro L4 (FLUX 3 Image Klein), Colab Pro A100 (LTX-2.5), and local FFmpeg NVENC montage.
 ---
 # /produce-colab-short
 
-Run a complete, gated, end-to-end English YouTube Short production pipeline combining local `$0` pre-production and FFmpeg mastering with on-demand Colab Pro **L4 (FLUX.2 [klein] 4B)** and **A100 (LTX-2.5)** bridges.
+Run a complete, gated, universal YouTube Short production pipeline supporting **any visual style** (Anime/2D, Stylized 3D, Photorealistic/Live-Action Real Humans, or custom), **1 to 3+ characters**, and **single-location or multi-location** story arcs — combining local `$0` pre-production and FFmpeg mastering with an explicit engine selector gate and on-demand Colab Pro **L4 (FLUX 3 Image Klein)** and **A100 (LTX-2.5)** bridges.
 
-> **Budget & Approval Rule:** Default GCP API spend is `$0.00`. Never skip `--dry-run` or user **OK** gates before running `--confirm`, and always shut down each Colab runtime immediately after its batch completes to stop Compute Unit burn.
+> **Budget & Approval Rule:** Default GCP API spend is `$0.00`. Never skip **Phase 0**, `--dry-run`, or user **OK** gates before running `--confirm`, and always shut down each Colab runtime immediately after its batch completes to stop Compute Unit burn.
+
+## Phase 0 — Mandatory Smart Engine Selector Gate (STOP Before Any Generation)
+
+1. Analyze the user's episode brief across 5 axes: **Visual Style**, **Cast Size**, **Locations (single vs multi)**, **Action Complexity**, and **Speech / Rendered Text Needs**.
+2. Present a concise **Engine Recommendation Table** comparing both options and recommending the best fit:
+
+   | Layer | Option A (Colab Pro Automated, `$0` GCP API) | Option B (Google AI Studio / Flow) | Recommendation Criteria |
+   | :--- | :--- | :--- | :--- |
+   | **Image** | **FLUX 3 Image Klein** (L4, `~2.73 CU/hr`, default `16` steps, up to `10` `<ref_image_N>` refs, FLUX Kommunity v1.0 commercial-safe) | **Nano Banana 3** (AI Studio Free UI, or `$0.0336/img` API) | Default to **FLUX 3** for `$0` API & multi-character consistency; recommend **Nano Banana 3** for crisp rendered text/typography or ultra-specific photorealistic detail without L4 spin-up |
+   | **Video** | **LTX-2.5 Distilled FP8** (A100, `~9.59 CU/hr`, native audio/speech, `241+121f`) | **Gemini Omni 1.2 Flash** (Google Flow AI Pro UI free, or paid API) | Default to **LTX-2.5** for automated `$0` pipeline, long continuous shots & multilingual/English lip-sync; recommend **Omni 1.2 Flash** (Flow UI) for complex multi-character physics, fast sports/action, or live-action realism |
+
+3. **STOP and wait for explicit user approval** of the chosen Image and Video engines (before creating paid/Colab jobs).
 
 ## Phase 1 — Pre-Production ($0, Colab OFF)
 
-1. **Scaffold Episode Folders:** Create the full directory layout under `01_EPISODES\<EP_NAME>\`:
+1. **Scaffold Episode Folders:**
    ```powershell
    $ep = "01_EPISODES\<EP_NAME>"
    @("00_prompts","01_refs","02_raw_clips","03_final_export","04_api_generated\images","04_api_generated\videos") | ForEach-Object {
        New-Item -ItemType Directory -Force -Path "$ep\$_" | Out-Null
    }
    ```
-   Check `memory-bank/characters_registry.md` if reusing an existing character.
-2. **Run Full Studio Crew:**
-   - `showrunner`: viral English concept, 0–3s hook, **2-clip longer-shot arc** for 15s single-location Shorts (`241 frames` / 10s + `121 frames` / 5s), seamless loop ending.
-   - `prompt-director` (using `yt-shorts-director`, `ltx-2-5`, `viral-youtube-shorts`, `cinematic-video-prompt`): craft keyframes and timestamped LTX-2.5 prompts.
-   - `continuity-bible-keeper`: verify character/costume/prop/palette consistency across all clips (`shot_continuity_diff.md`).
+   Check `memory-bank/characters_registry.md` and `00_SHARED_ASSETS/characters_library/` for any returning characters.
+2. **Adapt Visual Style & Run Full Studio Crew:**
+   - Lock the requested aesthetic (**Anime / 2D**, **Pixar / Stylized 3D**, **Photorealistic / Live-Action Real Humans**, or custom style such as cinematic film, claymation, documentary, watercolor) — adapt camera language, lighting, textures, and rendering descriptors automatically.
+   - `showrunner`: viral English concept, 0–3s hook, seamless loop, and shot architecture (**single-location 2-clip `241f+121f` default** OR **multi-location Location Blocks**).
+   - `prompt-director` (`yt-shorts-director`, `ltx-2-5`, `viral-youtube-shorts`, `cinematic-video-prompt`): write detailed scene captions & timestamped video prompts.
+   - `continuity-bible-keeper`: verify every character, wardrobe, prop, and palette lock across all shots (`shot_continuity_diff.md`).
    - `retention-packaging-analyst`: audit 0–3s VVSA hook, `0.0s` immediate audio hook, Shorts UI safe zones, seamless loop, and high-RPM English phrasing (`retention_audit.md`).
-   - `compliance-policy-auditor`: pre-publish YPP originality, GenAI disclosure, and music clearance (`policy_clearance.json`).
+   - `compliance-policy-auditor`: pre-publish YPP originality, accurate **GenAI disclosure label** (`ai_disclosure_required: true` for Realistic/Live-Action, `false` for Stylized 3D/Anime unless depicting real people/events), and music clearance (`policy_clearance.json`).
    - **Physics & Spatial Blocking Gate (`film-crew` pre-flight):** enforce prop separation, max 1–2 physical interactions per clip with explicit `start-point -> trajectory -> target-object` wording, and patch any drift/morphing risks.
-3. **Write `01_EPISODES\<EP_NAME>\00_prompts\prompt_pack.md`** enforcing all 5 Anti-Drift Standards from `.agents/rules/03-prompt-standards.md`:
-   - **(a) Keyframe Prompts — `FLUX.2 [klein] 4B` (`768x1344`, 4 steps):**
-     - **Single-location default (Lean L4 Gate):** `00_char_master` (ONLY if introducing a new character; reuse existing library/master PNG for recurring cast) + `clip1_start` only. Do **not** draft separate `clip2_start`/`clip3_start` images.
-     - *(Multi-location episodes only: add 1 starting keyframe prompt per new location cut.)*
+3. **Write `01_EPISODES\<EP_NAME>\00_prompts\prompt_pack.md`** enforcing `.agents/rules/03-prompt-standards.md`:
+   - **(a) Keyframe Prompts — `FLUX 3 Image Klein` (`768x1344`, default `16` steps):**
+     - **Individual Character Masters:** `00_char_<name>_master` for every NEW character in the episode (reuse library PNGs for returning cast).
+     - **Full Detailed Scene Captions (`pup` Disabled on L4):** Write complete, descriptive scene captions (style/medium, setting, lighting, camera framing, exact wardrobe/props, exact character positions — never short keyword lists).
+     - **Multi-Reference Addressing (`<ref_image_0>`..`<ref_image_9>`, Up to 10 Refs):** When combining multiple characters and/or backgrounds, list ordered `--ref-image` files and address them explicitly as `<ref_image_0>`, `<ref_image_1>`, ..., `<ref_image_9>`. Optionally include normalized `[y_min, x_min, y_max, x_max]` (0–1000) layout regions for precise multi-character placement.
+     - **Single-location default (Lean L4 Gate):** `clip1_start` only (no separate `clip2_start`/`clip3_start`).
+     - **Multi-location / multi-scene:** 1 opening keyframe per **Location Block** (e.g., `loc1_start`, `loc2_start`, `loc3_start`), each locking the exact same cast via `<ref_image_0>`, `<ref_image_1>`, ... in the new environment.
    - **(b) Video Prompts — `LTX-2.5 Distilled FP8` (`576x1024`, `num_frames` = `8n + 1`):**
-     - **2-Clip Longer-Shot Default (15s single-location Shorts):** `01_clip1` (`241 frames` / 10s) + `02_clip2` (`121 frames` / 5s) instead of `3 x 5s` clips, cutting inter-clip drift risk in half.
+     - **Single-location (15s default):** **2 clips** — `01_clip1` (`241 frames` / 10s) + `02_clip2` (`121 frames` / 5s) instead of `3 x 5s` clips, cutting inter-clip drift risk in half.
+     - **Multi-location:** **Location Blocks** — 1 clip (`121`–`241` frames) per distinct location starting from its own approved FLUX 3 keyframe. If any single location spans 2 clips, apply Last-Frame Chaining + Continuous Camera Lock between them.
      - **0.0s Audio Hook Rule (Clip 1):** Explicitly specify gentle ambient/foley audio starting immediately at `0.0s` (e.g., `[subtle environmental ambience]`, `[soft prop/surface foley]`, `[gentle movement sound]`) — zero dead silence in the first `1.5s`.
-     - **Continuous Camera Lock (Chained Clips):** NEVER request sudden angle/framing jumps (e.g., Medium -> Close-Up) across Last-Frame-Chained clips. Start every chained clip prompt (`02_clip2`, etc.) with:
+     - **Continuous Camera Lock (Chained Clips):** NEVER request sudden angle/framing jumps (e.g., Medium -> Close-Up) across Last-Frame-Chained clips. Start every chained clip prompt with:
        `"Continuous unbroken shot from the exact starting frame, locked camera angle and framing, smooth subtle motion only."`
-     - **Strict Anti-Drift Character & Prop Lock (Every FLUX.2 & LTX-2.5 Prompt):** Explicitly repeat locked visual anchors and negative guardrails for high-drift elements:
+     - **Strict Anti-Drift Character & Prop Lock (Every FLUX 3 & LTX-2.5 Prompt):** Explicitly repeat locked visual anchors and negative guardrails for high-drift elements:
        - *Character lock:* `[locked character traits, facial/anatomy anchors, wardrobe/headgear invariants — with explicit negative guardrails against common morphs]`.
        - *Prop lock:* `[locked hero prop shape, material, color, and key details — with explicit negative guardrails against unwanted prop substitutions]`.
      - Speech pacing `2.2–2.8 wps`, ending with a `0.5–1.0s` silent reaction tail and 1:1 Zero-Drift Lock.
    - **(c) YouTube SEO Packaging (`youtube-seo-optimize`):** title (<60 chars), entity-rich description, tags, hashtags, pinned comment.
 4. Update `STUDIO_MAP.md` (`PROMPTS_READY`) and `memory-bank/active_context.md`.
 
-## Phase 2 — Lean Keyframe Images Batch (Colab Pro L4 — FLUX.2)
+## Phase 2 — Lean Keyframe Images Batch (Colab Pro L4 — FLUX 3 Image Klein)
 
-> **Single-Location Default (Lean L4 Gate):** Generate ONLY `00_char_master` (if new character) + **2 seeds (`42` and `108`) of `clip1_start`**. Do NOT waste Compute Units generating separate `clip2_start`/`clip3_start` images — chained clips use FFmpeg last frames from Phase 3.
+*(If the user chose Nano Banana 3 in Phase 0, generate via free AI Studio UI into `01_refs/` or via `scripts/generate_refs_api.py --dry-run` into `04_api_generated/images/`, then return here at the Visual Review Gate. Approved keyframes from **either FLUX 3 (`04_api_generated/images/`) or Nano Banana 3 (`01_refs/` or `04_api_generated/images/`)** feed directly into Phase 3.)*
 
-1. **Mandatory Dry-Run Quote:** Run `scripts/colab_router.py --type image` in default `--dry-run` mode:
+1. **Mandatory Dry-Run Quote:** Run `scripts/colab_router.py --type image` (default `--dry-run`, `--steps 16`):
    ```powershell
-   # Include 00_char_master ONLY if introducing a new character:
-   python scripts\colab_router.py --type image --episode <EP_NAME> --clip 00_char_master --prompt "<MASTER_PROMPT>"
-   python scripts\colab_router.py --type image --episode <EP_NAME> --clip clip1_start_s42 --seed 42 --prompt "<CLIP1_KEYFRAME_PROMPT>"
-   python scripts\colab_router.py --type image --episode <EP_NAME> --clip clip1_start_s108 --seed 108 --prompt "<CLIP1_KEYFRAME_PROMPT>"
+   # New character masters only (reuse existing library PNGs for returning cast):
+   python scripts\colab_router.py --type image --episode <EP_NAME> --clip 00_char_<name>_master --prompt "<FULL_CHARACTER_CAPTION>"
+   # 2 seeds (42 & 108) per required keyframe (clip1_start for single-location, or locN_start per Location Block):
+   python scripts\colab_router.py --type image --episode <EP_NAME> --clip clip1_start_s42 --seed 42 --prompt "<FULL_SCENE_CAPTION_WITH_REF_TAGS>"
+   python scripts\colab_router.py --type image --episode <EP_NAME> --clip clip1_start_s108 --seed 108 --prompt "<FULL_SCENE_CAPTION_WITH_REF_TAGS>"
    ```
-   Display the quote table (`$0.00` GCP API, `~0.01-0.05 CU` per image) and **STOP**. Ask the user to start `YT_Shorts_FLUX2_Server.ipynb` on **Colab Pro L4** ("Run all") and reply **OK**.
+   Display the quote table (`$0.00` GCP API, `~0.01-0.05 CU`/img, `~2.73 CU/hr` L4) and **STOP**. Ask the user to start `YT_Shorts_FLUX3_Server.ipynb` on **Colab Pro L4** ("Run all") and reply **OK**.
 2. **On User `OK`:**
    - Verify server health:
      ```powershell
      python scripts\colab_router.py --check --type image
      ```
-   - *(If new character)* Generate `00_char_master` first with `--confirm`, then pass it via `--ref-image` below (for recurring cast, pass the existing canonical master PNG).
-   - Generate **both seeds** (`42` and `108`) of `clip1_start` anchored to the character master PNG:
+   - Generate `00_char_<name>_master` (`--confirm`) for each new character first.
+   - Generate **both seeds (`42` and `108`, `--steps 16` default)** per required keyframe, passing ordered repeatable `--ref-image` files (up to **10** refs matching `<ref_image_0>`, `<ref_image_1>`, ... in the prompt):
      ```powershell
-     python scripts\colab_router.py --type image --episode <EP_NAME> --clip clip1_start_s42 --seed 42 --ref-image "<CHAR_MASTER_PNG>" --prompt "<CLIP1_KEYFRAME_PROMPT>" --confirm
-     python scripts\colab_router.py --type image --episode <EP_NAME> --clip clip1_start_s108 --seed 108 --ref-image "<CHAR_MASTER_PNG>" --prompt "<CLIP1_KEYFRAME_PROMPT>" --confirm
+     python scripts\colab_router.py --type image --episode <EP_NAME> --clip clip1_start_s42 --seed 42 --ref-image "<REF_0>" --ref-image "<REF_1>" --prompt "<FULL_SCENE_CAPTION_WITH_REF_TAGS>" --confirm
+     python scripts\colab_router.py --type image --episode <EP_NAME> --clip clip1_start_s108 --seed 108 --ref-image "<REF_0>" --ref-image "<REF_1>" --prompt "<FULL_SCENE_CAPTION_WITH_REF_TAGS>" --confirm
      ```
-   - *(Multi-location episodes only: also generate 1 keyframe per new location cut passing both `<CHAR_MASTER_PNG>` and approved `clip1_start` via repeatable `--ref-image`.)*
 3. **Auto-Shutdown L4 Immediately After Batch:**
    ```powershell
    python scripts\colab_router.py --shutdown --type image
    ```
-4. **Visual Review Gate (STOP):** Inspect both `clip1_start_s42` and `clip1_start_s108` in `01_EPISODES\<EP_NAME>\04_api_generated\images\` (verify `[locked character traits]`, `[wardrobe/headgear invariants]`, `[anatomy anchors]`, and `[locked hero prop]` shapes) and ask the user to pick the cleanest seed before starting the A100 server.
+4. **Visual Review Gate (STOP):** Inspect all generated seed PNGs in `01_EPISODES\<EP_NAME>\04_api_generated\images\` (verify `[locked character traits]`, `[wardrobe/headgear invariants]`, `[anatomy anchors]`, layout positioning, and `[locked hero prop]` shapes) and ask the user to approve the winning seed per keyframe before Phase 3.
 
-## Phase 3 — Video Clips Batch (Colab Pro A100 — 2-Clip Last-Frame Chaining)
+## Phase 3 — Video Clips Batch (Colab Pro A100 — LTX-2.5)
 
-> **15s Single-Location Default:** Generate **2 clips (`241 frames` / 10s + `121 frames` / 5s)** instead of `3 x 5s` clips. Keep camera angle/framing locked across the seam — start every chained clip prompt with `"Continuous unbroken shot from the exact starting frame, locked camera angle and framing, smooth subtle motion only."`
+*(Cross-engine support: feed approved keyframes from **EITHER FLUX 3 (`04_api_generated/images/`) OR Nano Banana 3 (`01_refs/` or `04_api_generated/images/`)** into **LTX-2.5 (`--ref-image`) OR Gemini Omni 1.2 Flash**. If the user chose Gemini Omni 1.2 Flash via Google Flow UI in Phase 0, hand over the Flow-ready prompts + keyframes and stage the downloaded MP4s in `02_raw_clips/` for Phase 4.)*
 
 1. **Mandatory Dry-Run Quote:** Run `scripts/colab_router.py --type video` in default `--dry-run` mode:
-   ```powershell
-   python scripts\colab_router.py --type video --episode <EP_NAME> --clip 01_clip1 --prompt "<CLIP1_LTX25_PROMPT_WITH_0S_AUDIO_HOOK>" --width 576 --height 1024 --frames 241 --ref-image "01_EPISODES\<EP_NAME>\04_api_generated\images\<APPROVED_CLIP1_START.png>"
-   python scripts\colab_router.py --type video --episode <EP_NAME> --clip 02_clip2 --prompt "<CONTINUOUS_LOCKED_CLIP2_LTX25_PROMPT>" --width 576 --height 1024 --frames 121
-   ```
-   Display the quote (`$0.00` GCP API, `~0.2-0.5 CU` per clip) and **STOP**. Ask the user to start `YT_Shorts_LTX25_Server.ipynb` on **Colab Pro A100** ("Run all") and reply **OK**.
+   - **Single-location 15s default:** `01_clip1` (`--frames 241`) + `02_clip2` (`--frames 121`).
+   - **Multi-location:** 1 clip (`--frames 121` to `241`) per Location Block, each using its approved FLUX 3 keyframe via `--ref-image`.
+   Display the quote (`$0.00` GCP API, `~0.2-0.5 CU`/clip, `~9.59 CU/hr` A100) and **STOP**. Ask the user to start `YT_Shorts_LTX25_Server.ipynb` on **Colab Pro A100** ("Run all") and reply **OK**.
 2. **On User `OK`:**
    - Verify server health:
      ```powershell
      python scripts\colab_router.py --check --type video
      ```
-   - **Generate Clip 1 (`241 frames` / 10s)** from the approved `clip1_start` PNG (with immediate `0.0s` ambient/foley audio hook + strict anti-drift character & prop locks):
-     ```powershell
-     python scripts\colab_router.py --type video --episode <EP_NAME> --clip 01_clip1 --prompt "<CLIP1_LTX25_PROMPT_WITH_0S_AUDIO_HOOK>" --width 576 --height 1024 --frames 241 --ref-image "01_EPISODES\<EP_NAME>\04_api_generated\images\<APPROVED_CLIP1_START.png>" --confirm
-     ```
-   - **Extract Clip 1's last frame locally via FFmpeg ($0):**
-     ```powershell
-     ffmpeg -y -sseof -0.1 -i "01_EPISODES\<EP_NAME>\04_api_generated\videos\<clip1.mp4>" -vframes 1 "01_EPISODES\<EP_NAME>\04_api_generated\images\clip1_last_frame.png"
-     ```
-   - **Generate Clip 2 (`121 frames` / 5s)** chained from `clip1_last_frame.png` (MUST start with `"Continuous unbroken shot from the exact starting frame, locked camera angle and framing, smooth subtle motion only."` and repeat strict anti-drift character & prop locks):
-     ```powershell
-     python scripts\colab_router.py --type video --episode <EP_NAME> --clip 02_clip2 --prompt "<CONTINUOUS_LOCKED_CLIP2_LTX25_PROMPT>" --width 576 --height 1024 --frames 121 --ref-image "01_EPISODES\<EP_NAME>\04_api_generated\images\clip1_last_frame.png" --confirm
-     ```
-   - *(For longer episodes or multi-location cuts only: repeat extract + chain with the same Continuous Camera Lock, or pass the new location's approved keyframe PNG at a hard scene cut.)*
+   - **Single-location Last-Frame Chaining:**
+     1. Generate `01_clip1` (`--width 576 --height 1024 --frames 241 --ref-image "<APPROVED_CLIP1_START.png>" --confirm`, with immediate `0.0s` ambient/foley audio hook + strict anti-drift locks).
+     2. Extract last frame locally via FFmpeg (`$0`):
+        ```powershell
+        ffmpeg -y -sseof -0.1 -i "01_EPISODES\<EP_NAME>\04_api_generated\videos\<clip1.mp4>" -vframes 1 "01_EPISODES\<EP_NAME>\04_api_generated\images\clip1_last_frame.png"
+        ```
+     3. Generate `02_clip2` (`--width 576 --height 1024 --frames 121 --ref-image "01_EPISODES\<EP_NAME>\04_api_generated\images\clip1_last_frame.png" --confirm`), starting prompt with `"Continuous unbroken shot from the exact starting frame, locked camera angle and framing, smooth subtle motion only."`
+   - **Multi-location Location Blocks:** Generate each Location Block clip (`--frames 121`–`241`) from its own approved FLUX 3 keyframe via `--ref-image`; whenever a single location spans 2 clips, apply FFmpeg last-frame chaining + Continuous Camera Lock between them.
 3. **Auto-Shutdown A100 Immediately After Batch:**
    ```powershell
    python scripts\colab_router.py --shutdown --type video
    ```
-4. **Stage Approved Clips:** Copy the finished, approved MP4s from `04_api_generated\videos\` into `01_EPISODES\<EP_NAME>\02_raw_clips\` using sequential filenames (`01_clip1.mp4`, `02_clip2.mp4`).
+4. **Stage Approved Clips:** Copy finished MP4s from `04_api_generated\videos\` into `01_EPISODES\<EP_NAME>\02_raw_clips\` using sequential filenames (`01_clip1.mp4`, `02_clip2.mp4`, ...).
 
 ## Phase 4 — Final Montage ($0 Local FFmpeg NVENC)
 
-1. Run `/montage-short` on `01_EPISODES\<EP_NAME>\02_raw_clips\` (trim 1 duplicate boundary frame off the start of chained clips for seamless motion across the Last-Frame-Chained seam):
+1. Run `/montage-short` on `01_EPISODES\<EP_NAME>\02_raw_clips\` (trim 1 duplicate boundary frame off the start of Last-Frame-Chained clips only; keep clean hard cuts between distinct Location Blocks):
    - Local FFmpeg NVENC stitch to `1080x1920` (9:16).
    - Two-pass EBU R128 loudness mastering (`-14 LUFS`, `-1.0 dBTP`) via `ffmpeg-lufs-voiceover-mastering` (verify measured LUFS post-export).
    - Silence trimming & safe-zone word-highlighted karaoke captions via `faster-whisper-karaoke-silence-cutter`.
