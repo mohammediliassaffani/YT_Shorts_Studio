@@ -48,7 +48,9 @@ Run a complete, gated, universal YouTube Short production pipeline supporting **
    - **(b) Video Prompts — `LTX-2.5 Distilled FP8` (`576x1024`, `num_frames` = `8n + 1`):**
      - **Single-location (15s default):** **2 clips** — `01_clip1` (`241 frames` / 10s) + `02_clip2` (`121 frames` / 5s) instead of `3 x 5s` clips, cutting inter-clip drift risk in half.
      - **Multi-location:** **Location Blocks** — 1 clip (`121`–`241` frames) per distinct location starting from its own approved FLUX 3 keyframe. If any single location spans 2 clips, apply Last-Frame Chaining + Continuous Camera Lock between them.
-     - **0.0s Audio Hook Rule (Clip 1):** Explicitly specify gentle ambient/foley audio starting immediately at `0.0s` (e.g., `[subtle environmental ambience]`, `[soft prop/surface foley]`, `[gentle movement sound]`) — zero dead silence in the first `1.5s`.
+     - **0.0s Audible Audio Hook & Tight Speech Cue (`0.8s–1.2s` Max Lead-In):** Explicitly specify clearly audible, immediate `0.0s` environmental ambience/foley (e.g., `[footsteps, breeze, murmur, room tone]`) — never `"distant"` or `"quiet"` — and keep the opening ambient lead-in brief (`0.8s–1.2s`) before the first spoken word (avoid `> 2.0s` speech delays).
+     - **Multi-Character Framing Lock (Moving/Walking Shots):** For every moving/walking multi-character shot, ALWAYS include:
+       `"camera moves backward matching their exact walking speed so all [N] characters remain fully visible side-by-side inside the frame until the very last frame"`
      - **Continuous Camera Lock (Chained Clips):** NEVER request sudden angle/framing jumps (e.g., Medium -> Close-Up) across Last-Frame-Chained clips. Start every chained clip prompt with:
        `"Continuous unbroken shot from the exact starting frame, locked camera angle and framing, smooth subtle motion only."`
      - **Strict Anti-Drift Character & Prop Lock (Every FLUX 3 & LTX-2.5 Prompt):** Explicitly repeat locked visual anchors and negative guardrails for high-drift elements:
@@ -56,7 +58,8 @@ Run a complete, gated, universal YouTube Short production pipeline supporting **
        - *Prop lock:* `[locked hero prop shape, material, color, and key details — with explicit negative guardrails against unwanted prop substitutions]`.
      - Speech pacing `2.2–2.8 wps`, ending with a `0.5–1.0s` silent reaction tail and 1:1 Zero-Drift Lock.
    - **(c) YouTube SEO Packaging (`youtube-seo-optimize`):** title (<60 chars), entity-rich description, tags, hashtags, pinned comment.
-4. Update `STUDIO_MAP.md` (`PROMPTS_READY`) and `memory-bank/active_context.md`.
+4. **Phase 1 Pre-Flight Prevention Checklist:** Verify exact aspect ratio & resolution (`768x1344` FLUX 3, `576x1024` LTX-2.5 two-stage), `8n+1` frame counts, matching cast count across every chained clip prompt, verbatim repeated wardrobe/prop locks, and zero unapproved API calls (`$0.00` default).
+5. Update `STUDIO_MAP.md` (`PROMPTS_READY`) and `memory-bank/active_context.md`.
 
 ## Phase 2 — Lean Keyframe Images Batch (Colab Pro L4 — FLUX 3 Image Klein)
 
@@ -92,7 +95,7 @@ Run a complete, gated, universal YouTube Short production pipeline supporting **
 
 *(Cross-engine support: feed approved keyframes from **EITHER FLUX 3 (`04_api_generated/images/`) OR Nano Banana 3 (`01_refs/` or `04_api_generated/images/`)** into **LTX-2.5 (`--ref-image`) OR Gemini Omni 1.2 Flash**. If the user chose Gemini Omni 1.2 Flash via Google Flow UI in Phase 0, hand over the Flow-ready prompts + keyframes and stage the downloaded MP4s in `02_raw_clips/` for Phase 4.)*
 
-1. **Mandatory Dry-Run Quote:** Run `scripts/colab_router.py --type video` in default `--dry-run` mode:
+1. **Phase 3 Pre-Flight Prevention Checklist & Mandatory Dry-Run Quote:** Before running `--confirm`, verify exact resolution (`576x1024` LTX-2.5 two-stage), `8n+1` frame counts (`241`/`121`), matching cast count across chained clips, verbatim repeated wardrobe/prop locks, Multi-Character Framing Lock on walking shots, and zero unapproved API calls (`$0.00` default). Then run `scripts/colab_router.py --type video` in default `--dry-run` mode:
    - **Single-location 15s default:** `01_clip1` (`--frames 241`) + `02_clip2` (`--frames 121`).
    - **Multi-location:** 1 clip (`--frames 121` to `241`) per Location Block, each using its approved FLUX 3 keyframe via `--ref-image`.
    Display the quote (`$0.00` GCP API, `~0.2-0.5 CU`/clip, `~9.59 CU/hr` A100) and **STOP**. Ask the user to start `YT_Shorts_LTX25_Server.ipynb` on **Colab Pro A100** ("Run all") and reply **OK**.
@@ -102,13 +105,15 @@ Run a complete, gated, universal YouTube Short production pipeline supporting **
      python scripts\colab_router.py --check --type video
      ```
    - **Single-location Last-Frame Chaining:**
-     1. Generate `01_clip1` (`--width 576 --height 1024 --frames 241 --ref-image "<APPROVED_CLIP1_START.png>" --confirm`, with immediate `0.0s` ambient/foley audio hook + strict anti-drift locks).
-     2. Extract last frame locally via FFmpeg (`$0`):
+     1. Generate `01_clip1` (`--width 576 --height 1024 --frames 241 --ref-image "<APPROVED_CLIP1_START.png>" --confirm`, with audible `0.0s` ambient/foley audio hook, `0.8s–1.2s` max lead-in, and strict anti-drift locks).
+     2. **Mandatory Telemetry Verification Gate (HARD STOP on Mismatch):** Confirm `/status` prints `used_ref_image` matching the intended keyframe (`clip1_start` or `01_refs/` Nano Banana 3 frame) AND `actual_num_frames == 241`. Treat any mismatch as an immediate hard STOP.
+     3. Extract last frame locally via FFmpeg (`$0`):
         ```powershell
         ffmpeg -y -sseof -0.1 -i "01_EPISODES\<EP_NAME>\04_api_generated\videos\<clip1.mp4>" -vframes 1 "01_EPISODES\<EP_NAME>\04_api_generated\images\clip1_last_frame.png"
         ```
-     3. Generate `02_clip2` (`--width 576 --height 1024 --frames 121 --ref-image "01_EPISODES\<EP_NAME>\04_api_generated\images\clip1_last_frame.png" --confirm`), starting prompt with `"Continuous unbroken shot from the exact starting frame, locked camera angle and framing, smooth subtle motion only."`
-   - **Multi-location Location Blocks:** Generate each Location Block clip (`--frames 121`–`241`) from its own approved FLUX 3 keyframe via `--ref-image`; whenever a single location spans 2 clips, apply FFmpeg last-frame chaining + Continuous Camera Lock between them.
+     4. **Mandatory `clip1_last_frame.png` Visual Framing Gate:** Visually inspect `clip1_last_frame.png` before submitting Clip 2 to verify ALL `[N]` characters from the prompt remain visible inside the frame. If any character drifted out of frame, DO NOT chain a broken frame with a group prompt — either adjust/re-roll Clip 1 or convert Clip 2 into a clean new Location/Angle Block anchored from a fresh FLUX 3 / Nano Banana 3 keyframe.
+     5. Generate `02_clip2` (`--width 576 --height 1024 --frames 121 --ref-image "01_EPISODES\<EP_NAME>\04_api_generated\images\clip1_last_frame.png" --confirm`), starting prompt with `"Continuous unbroken shot from the exact starting frame, locked camera angle and framing, smooth subtle motion only."`, then verify `/status` telemetry confirms `used_ref_image` matches `clip1_last_frame.png` AND `actual_num_frames == 121` (hard STOP on mismatch).
+   - **Multi-location Location Blocks:** Generate each Location Block clip (`--frames 121`–`241`) from its own approved FLUX 3 / Nano Banana 3 keyframe via `--ref-image` and verify `used_ref_image` + `actual_num_frames` telemetry on every clip; whenever a single location spans 2 clips, apply the `clip1_last_frame.png` Visual Framing Gate + FFmpeg last-frame chaining + Continuous Camera Lock between them.
 3. **Auto-Shutdown A100 Immediately After Batch:**
    ```powershell
    python scripts\colab_router.py --shutdown --type video
@@ -121,6 +126,6 @@ Run a complete, gated, universal YouTube Short production pipeline supporting **
    - Local FFmpeg NVENC stitch to `1080x1920` (9:16).
    - Two-pass EBU R128 loudness mastering (`-14 LUFS`, `-1.0 dBTP`) via `ffmpeg-lufs-voiceover-mastering` (verify measured LUFS post-export).
    - Silence trimming & safe-zone word-highlighted karaoke captions via `faster-whisper-karaoke-silence-cutter`.
-   - Pre-upload QA & metadata strip via `youtube-shorts-originality-firstframe-audit` (0–3.2s black-frame/silence check + 4-frame hook strip PNG).
+   - Pre-upload QA & metadata strip via `youtube-shorts-originality-firstframe-audit` (0–3.2s black-frame/silence check + 4-frame hook strip PNG). **Audible `0.0s` Audio Floor Gate:** if the raw clip's `0.0s–1.0s` window measures below `-35 dB`, flag it and trim/tighten the lead-in or boost subtle ambient level during FFmpeg mastering (never let the final Short open in near-silence).
 2. Output final Short to `01_EPISODES\<EP_NAME>\03_final_export\<EP_NAME>_final.mp4`.
 3. Run `/update-memory` to set episode status to `EXPORTED` in `STUDIO_MAP.md` and update `memory-bank/active_context.md`.
