@@ -7,16 +7,21 @@
 
 ## 1. FLUX 3 Image Klein (Colab Pro L4 24GB)
 
-- **Notebook (repo copy):** `colab/YT_Shorts_FLUX3_Server.ipynb`
+- **Notebook (repo copy):** `colab/YT_Shorts_FLUX3_Server.ipynb` (v2.1; Drive copy: `YT_Shorts_FLUX3_Server_v2.ipynb`)
 - **Requirements:** `colab/requirements-flux.txt`
 - **Model repo:** `black-forest-labs/flux-3-image-klein`
-- **Model revision:** `3b767ff9b5261d71645e2ec49d87d298d955238d` *(**UNTESTED** with `revision=` until Task 3; note companion `flux-3-image-klein-pup` is referenced via `modular_model_index.json`)*
-- **Core Python pins (Reproduced in TEST01):**
+- **Model revision:** `3b767ff9b5261d71645e2ec49d87d298d955238d` — **Reproduced (2026-12-22, Task 3 L4 run)** *(note companion `flux-3-image-klein-pup` is referenced via `modular_model_index.json`)*
+- **Exact Python pins — Reproduced (2026-12-22, Task 3 L4 run via `/health`):**
   - `diffusers==0.43.0`
   - `transformers==5.27.1`
   - `huggingface-hub==2.8.0`
-- **Pending `pip freeze` capture on next working L4 session (Task 3):**
-  - `accelerate`, `safetensors`, `pillow`, `fastapi`, `uvicorn`, `pydantic`
+  - `accelerate==1.16.0`
+  - `safetensors==0.8.0`
+  - `pillow==13.0.0`
+  - `fastapi==0.168.1`
+  - `uvicorn==0.58.0`
+  - `pydantic==2.14.4`
+- **Reproduced `pup` note (`diffusers==0.43.0`):** `output=["images", "prompt"]` returns the expanded `pup` prompt using `"the first image"` / `"the second image"` prose (not literal `<ref_image_0>`/`<ref_image_1>` tags).
 - **Known harmless warnings (P22):**
   - `datasets 5.0.1` vs `huggingface-hub 2.8.0` pip resolver warning did not break FLUX generation in TEST01.
   - `torchao 0.10.0` disabled warning (`diffusers` wants `>=0.15.0`) did not break FLUX generation in TEST01.
