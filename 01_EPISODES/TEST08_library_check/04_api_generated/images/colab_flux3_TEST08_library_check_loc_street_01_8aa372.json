@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-22T12:26:25Z",
+  "command": "python scripts/colab_router.py --type image --episode TEST08_library_check --clip loc_street_01 --width 864 --height 1536 --seed 42 --steps 16 --prompt 'Live-action cinematic 35mm golden-hour photograph, warm soft late-afternoon sunlight raking from frame-left. Wide sunlit city pedestrian sidewalk lined with tall palm trees, pale stucco facades, sidewalk cafe awnings and empty outdoor tables, completely empty foreground with no people close to the camera, shallow depth of field, authentic real-life street photography.' --confirm",
+  "media_type": "image",
+  "episode": "TEST08_library_check",
+  "clip": "loc_street_01",
+  "job_id": "8aa372e794264279b6d209aa3329a3b4",
+  "output_file": "colab_flux3_TEST08_library_check_loc_street_01_8aa372.png",
+  "requested": {
+    "width": 864,
+    "height": 1536,
+    "frames": null,
+    "steps": 16,
+    "seed": 42,
+    "frame_rate": null,
+    "ref_strength": null,
+    "ref_images": [],
+    "prompt": "Live-action cinematic 35mm golden-hour photograph, warm soft late-afternoon sunlight raking from frame-left. Wide sunlit city pedestrian sidewalk lined with tall palm trees, pale stucco facades, sidewalk cafe awnings and empty outdoor tables, completely empty foreground with no people close to the camera, shallow depth of field, authentic real-life street photography."
+  },
+  "actual": {
+    "width": 864,
+    "height": 1536,
+    "frames": null,
+    "r_frame_rate": null,
+    "server_actual_num_frames": null,
+    "used_ref_image": null,
+    "used_refs": [],
+    "final_caption": "Full-color outdoor 35mm photograph, wide street view at golden hour with warm late-afternoon sunlight raking from frame-left and a shallow depth of field. A broad pedestrian sidewalk stretches from the foreground into the distance, completely empty, with no pedestrians, cyclists, or people close to the camera. The foreground consists of pale stone paving slabs crossed by long palm shadows, a few hairline cracks, and a narrow curb catching a band of amber light. Along the midground, tall palm trees rise at irregular intervals, their textured trunks and sunlit fronds forming a loose line above the pavement. On the left, pale stucco facades with arched windows and weathered shutters stand behind sidewalk cafe awnings in muted cream and faded terracotta fabric. Several empty outdoor tables and chairs sit beneath the awnings, arranged in small groups; the tabletops are bare except for folded napkins and small ceramic planters, while the chairs cast elongated shadows toward frame-right. More empty tables continue along the right side beneath another striped awning, partly screened by palm trunks. The low sun creates bright highlights on the left-facing walls and leaves the recessed doorways in cool shadow. In the background, the sidewalk narrows into a soft wash of pale buildings, palm silhouettes, and warm circular highlights, with the distant storefronts and farthest tables dissolving into blur.",
+    "server_status": "done"
+  },
+  "verification_passed": true,
+  "mismatches": []
+}

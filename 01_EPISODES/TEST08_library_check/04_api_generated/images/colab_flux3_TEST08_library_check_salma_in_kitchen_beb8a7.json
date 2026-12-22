@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-22T12:54:35Z",
+  "command": "python scripts/colab_router.py --type image --episode TEST08_library_check --clip salma_in_kitchen --width 864 --height 1536 --seed 42 --steps 16 --ref-image 'C:\\YT_Shorts_Studio\\00_SHARED_ASSETS\\characters_library\\realistic\\char_salma_01\\master.png' --ref-image 'C:\\YT_Shorts_Studio\\01_EPISODES\\TEST08_library_check\\04_api_generated\\images\\colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png' --prompt 'Live-action cinematic 35mm photograph, soft natural morning sunlight, medium close-up front-facing shot. Place the Moroccan woman from the first image standing inside the exact sunlit home kitchen from the second image. Salma, a mid-20s Moroccan woman with warm light-olive skin and natural skin texture, dark wavy shoulder-length hair, wearing a textured chunky-knit mustard yellow sweater, dark jeans, and a tan-brown leather crossbody bag strapped diagonally across her chest, smiling warmly toward the camera. Preserve the wooden table, tiled backsplash, and kitchen lighting from the second image.' --confirm",
+  "media_type": "image",
+  "episode": "TEST08_library_check",
+  "clip": "salma_in_kitchen",
+  "job_id": "beb8a71805c04d2f88d79111d04c233b",
+  "output_file": "colab_flux3_TEST08_library_check_salma_in_kitchen_beb8a7.png",
+  "requested": {
+    "width": 864,
+    "height": 1536,
+    "frames": null,
+    "steps": 16,
+    "seed": 42,
+    "frame_rate": null,
+    "ref_strength": null,
+    "ref_images": [
+      "TEST08_library_check_salma_in_kitchen_ref1_master.png",
+      "TEST08_library_check_salma_in_kitchen_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+    ],
+    "prompt": "Live-action cinematic 35mm photograph, soft natural morning sunlight, medium close-up front-facing shot. Place the Moroccan woman from the first image standing inside the exact sunlit home kitchen from the second image. Salma, a mid-20s Moroccan woman with warm light-olive skin and natural skin texture, dark wavy shoulder-length hair, wearing a textured chunky-knit mustard yellow sweater, dark jeans, and a tan-brown leather crossbody bag strapped diagonally across her chest, smiling warmly toward the camera. Preserve the wooden table, tiled backsplash, and kitchen lighting from the second image."
+  },
+  "actual": {
+    "width": 864,
+    "height": 1536,
+    "frames": null,
+    "r_frame_rate": null,
+    "server_actual_num_frames": null,
+    "used_ref_image": null,
+    "used_refs": [
+      "TEST08_library_check_salma_in_kitchen_ref1_master.png",
+      "TEST08_library_check_salma_in_kitchen_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+    ],
+    "final_caption": "Create a photograph of the Moroccan woman from the first image standing inside the exact sunlit home kitchen from the second image, composed as a medium close-up, front-facing portrait. Preserve her identity as Salma, a mid-20s Moroccan woman with warm light-olive skin and natural skin texture, dark brown eyes, and dark wavy shoulder-length hair. She faces the camera directly with the same broad, warm smile, wearing the same textured chunky-knit mustard-yellow sweater, dark jeans, and tan-brown leather crossbody bag with its strap running diagonally across her chest. Keep the bag resting at her hip without covering her face. Place her naturally behind the foreground wooden table from the second image, preserving the kitchen exactly: the honey-colored scratched wooden tabletop, pale square tiled backsplash, white counter, three terracotta pots with rosemary, basil, and trailing greenery on the window sill, cream ceramic cup, cream teapot, pale cabinetry, and stainless-steel sink. Retain the same tall window and soft natural morning sunlight entering from frame-left, with the existing warm highlights and gentle shadows. Integrate Salma into the kitchen’s perspective and light, with realistic contact shadows around her shoulders and sweater, while leaving every original kitchen object and architectural detail unchanged.",
+    "server_status": "done"
+  },
+  "verification_passed": true,
+  "mismatches": []
+}

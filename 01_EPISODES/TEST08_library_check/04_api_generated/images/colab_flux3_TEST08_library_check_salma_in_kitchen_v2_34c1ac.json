@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-22T13:21:10Z",
+  "command": "python scripts/colab_router.py --type image --episode TEST08_library_check --clip salma_in_kitchen_v2 --width 864 --height 1536 --seed 108 --steps 16 --ref-image 'C:\\YT_Shorts_Studio\\00_SHARED_ASSETS\\characters_library\\realistic\\char_salma_01\\master.png' --ref-image 'C:\\YT_Shorts_Studio\\01_EPISODES\\TEST08_library_check\\04_api_generated\\images\\colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png' --prompt 'Candid live-action 35mm medium close-up portrait from the waist up, eye-level camera, shallow depth of field. The Moroccan woman from the first image stands comfortably in the foreground inside a bright sunlit kitchen matching the decor and lighting of the second image, with the tiled backsplash, ceramic teapot, and sunlit window softly blurred behind her. Salma, a mid-20s Moroccan woman with warm light-olive skin and natural skin texture, dark wavy shoulder-length hair, wearing a textured chunky-knit mustard yellow sweater, dark jeans, and a tan-brown leather crossbody bag strapped diagonally across her chest, smiling warmly toward the camera. Natural morning window light falls gently on her face and sweater, authentic candid photography.' --confirm",
+  "media_type": "image",
+  "episode": "TEST08_library_check",
+  "clip": "salma_in_kitchen_v2",
+  "job_id": "34c1ac20650c4211980a8cd59efed28e",
+  "output_file": "colab_flux3_TEST08_library_check_salma_in_kitchen_v2_34c1ac.png",
+  "requested": {
+    "width": 864,
+    "height": 1536,
+    "frames": null,
+    "steps": 16,
+    "seed": 108,
+    "frame_rate": null,
+    "ref_strength": null,
+    "ref_images": [
+      "TEST08_library_check_salma_in_kitchen_v2_ref1_master.png",
+      "TEST08_library_check_salma_in_kitchen_v2_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+    ],
+    "prompt": "Candid live-action 35mm medium close-up portrait from the waist up, eye-level camera, shallow depth of field. The Moroccan woman from the first image stands comfortably in the foreground inside a bright sunlit kitchen matching the decor and lighting of the second image, with the tiled backsplash, ceramic teapot, and sunlit window softly blurred behind her. Salma, a mid-20s Moroccan woman with warm light-olive skin and natural skin texture, dark wavy shoulder-length hair, wearing a textured chunky-knit mustard yellow sweater, dark jeans, and a tan-brown leather crossbody bag strapped diagonally across her chest, smiling warmly toward the camera. Natural morning window light falls gently on her face and sweater, authentic candid photography."
+  },
+  "actual": {
+    "width": 864,
+    "height": 1536,
+    "frames": null,
+    "r_frame_rate": null,
+    "server_actual_num_frames": null,
+    "used_ref_image": null,
+    "used_refs": [
+      "TEST08_library_check_salma_in_kitchen_v2_ref1_master.png",
+      "TEST08_library_check_salma_in_kitchen_v2_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+    ],
+    "final_caption": "Create a photograph of the Moroccan woman from the first image standing comfortably in the foreground of the bright kitchen from the second image, composed as an eye-level medium close-up portrait from the waist up. Keep her exact identity: mid-20s Moroccan woman with warm light-olive skin and natural skin texture, dark brown eyes, and dark wavy shoulder-length hair, with her face fully visible and near-frontal. She smiles warmly toward the camera, wearing the same textured chunky-knit mustard-yellow sweater, dark jeans, and tan-brown leather crossbody bag with its narrow strap running diagonally across her chest. Preserve the bag’s worn leather finish and buckle. Replace the original street setting with the kitchen decor from the second image: pale square tiled backsplash, light wood cabinetry, and the sunlit window with three terracotta pots of rosemary, basil, and a trailing herb. Place the cream ceramic teapot and matching cup on the counter behind her, with the honey-colored wooden table below. Natural morning window light falls gently across her face and mustard sweater, creating soft shadows consistent with the kitchen. Keep the result candid and unposed, with no added props or people.",
+    "server_status": "done"
+  },
+  "verification_passed": true,
+  "mismatches": []
+}

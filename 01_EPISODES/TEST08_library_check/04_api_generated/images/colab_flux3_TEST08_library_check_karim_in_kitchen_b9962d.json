@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-22T12:29:38Z",
+  "command": "python scripts/colab_router.py --type image --episode TEST08_library_check --clip karim_in_kitchen --width 864 --height 1536 --seed 42 --steps 16 --ref-image 'C:\\YT_Shorts_Studio\\00_SHARED_ASSETS\\characters_library\\realistic\\char_karim_01\\master.png' --ref-image 'C:\\YT_Shorts_Studio\\01_EPISODES\\TEST08_library_check\\04_api_generated\\images\\colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png' --prompt 'Live-action cinematic 35mm photograph, soft natural morning sunlight, medium close-up front-facing shot. Place the Moroccan man from the first image standing inside the exact sunlit home kitchen from the second image. Karim, a mid-20s Moroccan man with warm light-olive skin and natural skin texture, short dense dark curly hair, neatly trimmed dark beard, wearing an unzipped olive green bomber jacket over a crisp white crew-neck cotton t-shirt and dark slim jeans, smiling casually toward the camera. Preserve the wooden table, tiled backsplash, and kitchen lighting from the second image.' --confirm",
+  "media_type": "image",
+  "episode": "TEST08_library_check",
+  "clip": "karim_in_kitchen",
+  "job_id": "b9962dd4e68b46429dac14f8642188d7",
+  "output_file": "colab_flux3_TEST08_library_check_karim_in_kitchen_b9962d.png",
+  "requested": {
+    "width": 864,
+    "height": 1536,
+    "frames": null,
+    "steps": 16,
+    "seed": 42,
+    "frame_rate": null,
+    "ref_strength": null,
+    "ref_images": [
+      "TEST08_library_check_karim_in_kitchen_ref1_master.png",
+      "TEST08_library_check_karim_in_kitchen_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+    ],
+    "prompt": "Live-action cinematic 35mm photograph, soft natural morning sunlight, medium close-up front-facing shot. Place the Moroccan man from the first image standing inside the exact sunlit home kitchen from the second image. Karim, a mid-20s Moroccan man with warm light-olive skin and natural skin texture, short dense dark curly hair, neatly trimmed dark beard, wearing an unzipped olive green bomber jacket over a crisp white crew-neck cotton t-shirt and dark slim jeans, smiling casually toward the camera. Preserve the wooden table, tiled backsplash, and kitchen lighting from the second image."
+  },
+  "actual": {
+    "width": 864,
+    "height": 1536,
+    "frames": null,
+    "r_frame_rate": null,
+    "server_actual_num_frames": null,
+    "used_ref_image": null,
+    "used_refs": [
+      "TEST08_library_check_karim_in_kitchen_ref1_master.png",
+      "TEST08_library_check_karim_in_kitchen_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+    ],
+    "final_caption": "Create a photograph of Karim, the Moroccan man from the first image, standing front-facing inside the exact sunlit home kitchen from the second image, composed as a medium close-up portrait. Preserve his warm light-olive skin with natural texture, short dense dark curly hair, neatly trimmed dark beard, brown eyes, and casual closed-mouth smile directed toward the camera. Keep his unzipped olive-green bomber jacket over the crisp white crew-neck cotton T-shirt, with the upper portion of his dark slim jeans visible. Place him naturally behind the foreground wooden table, matching the kitchen’s perspective and scale. Preserve the second image’s pale square-tiled backsplash, white countertop, honey-colored wooden table with its scratches and grain, cream ceramic cup, cream teapot, three terracotta pots of rosemary, basil, and trailing greenery on the window sill, pale wall, and light wood cabinetry exactly as photographed. Soft natural morning sunlight enters through the same window, casting the same warm rectangular highlights across the table and gentle illumination over Karim’s face. Keep the kitchen quiet and uncluttered, with Karim as the sole person and no changes to the original furnishings, colors, objects, or morning lighting.",
+    "server_status": "done"
+  },
+  "verification_passed": true,
+  "mismatches": []
+}
