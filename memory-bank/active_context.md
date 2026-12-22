@@ -12,4 +12,4 @@
   - `02_laugh_punchline`: `used_ref_image='...clip1_last_frame.png'`, `actual_num_frames=121`
 - **Upload Reminder:** **REQUIRED** — toggle YouTube **"Altered or synthetic content: YES"** (photorealistic synthetic real humans).
 - **Budget Spent from $100 API Credits:** `$0.00`
-- **Next Step:** Task 5 — write `scripts/export_short.py` (reproducible 24 fps NVENC montage, exact last frame, speech-onset trim, ambience bed, two-pass `-14 LUFS`, script-driven ASS captions, Reels copy).
+- **Next Step:** Task 6 — write `scripts/qa_gate.py` (blocking technical checks on final file; verify fails old `TEST01_final_v2` and passes Task 5 rebuild).

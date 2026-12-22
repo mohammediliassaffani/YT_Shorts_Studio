@@ -1,0 +1,64 @@
+{
+  "episode": "TEST01_three_friends_street",
+  "style_preset": "realistic",
+  "ai_label": true,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "min_duration_s": 10.0,
+  "audio_offset_ms": 0,
+  "make_reels_copy": true,
+  "output_name": "03_final_export/TEST01_three_friends_street_rebuilt.mp4",
+  "reels_output_name": "03_final_export/TEST01_three_friends_street_rebuilt_reels.mp4",
+  "clips": [
+    {
+      "path": "02_raw_clips/01_banter_walk.mp4",
+      "trim_start": 2.40,
+      "trim_end": 0.0,
+      "join": "start"
+    },
+    {
+      "path": "02_raw_clips/02_laugh_punchline.mp4",
+      "trim_start": 0.0,
+      "trim_end": 0.0,
+      "join": "chain"
+    }
+  ],
+  "ambience": null,
+  "music": null,
+  "loudness": {
+    "I": -14.0,
+    "TP": -1.5,
+    "LRA": 11.0
+  },
+  "captions": {
+    "output_ass": "03_final_export/captions_rebuilt.ass",
+    "font_name": "Arial",
+    "primary_size": 64,
+    "secondary_size": 42,
+    "primary_margin_v": 535,
+    "secondary_margin_v": 455,
+    "primary_color": "&H0026C8FF",
+    "secondary_color": "&H00FFFFFF",
+    "lines": [
+      {
+        "start": 0.25,
+        "end": 1.85,
+        "primary": "فين غادين نشربو قهوة اليوم؟",
+        "secondary": "(Where are we grabbing coffee today?)"
+      },
+      {
+        "start": 2.00,
+        "end": 4.75,
+        "primary": "ف القهوة اللي حدا البحر، بحال ديما!",
+        "secondary": "(At the cafe by the sea, like always!)"
+      },
+      {
+        "start": 8.50,
+        "end": 11.80,
+        "primary": "غير بشرط، نتا اللي تخلص هاد المرة!",
+        "secondary": "(Only on one condition — you're paying this time!)"
+      }
+    ]
+  }
+}
