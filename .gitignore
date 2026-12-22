@@ -10,3 +10,4 @@
 __pycache__/
 .venv/
 *.log
+01_EPISODES/*/03_final_export/qa_frames/

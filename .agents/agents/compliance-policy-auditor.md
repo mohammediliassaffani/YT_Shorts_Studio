@@ -28,11 +28,12 @@ Inspect the target episode folder under `01_EPISODES/<EP_NAME>/` (especially `00
    - Confirm zero commercial/licensed tracks are queued so 100% of ad revenue enters the Creator Pool (avoiding the ~50% music-licensing split before the 45% creator payout).
 
 ## Output Format
+Pre-generation audits may only say `PLANNED`, `WARN`, or `BLOCK` — **never `PASS`** (`PASS` comes only from `scripts/qa_gate.py` measuring the finished video file).
 Return a concise JSON clearance block (`policy_clearance.json` payload) for the Showrunner to save in `01_EPISODES/<EP_NAME>/`:
 ```json
 {
   "episode": "<EP_NAME>",
-  "status": "PASS | WARN | BLOCK",
+  "status": "PLANNED | WARN | BLOCK",
   "style_track": "3d_animation | realistic_cinematic",
   "ai_disclosure_required": false,
   "overlay_safe_zone_warning": false,

@@ -12,4 +12,4 @@
   - `02_laugh_punchline`: `used_ref_image='...clip1_last_frame.png'`, `actual_num_frames=121`
 - **Upload Reminder:** **REQUIRED** — toggle YouTube **"Altered or synthetic content: YES"** (photorealistic synthetic real humans).
 - **Budget Spent from $100 API Credits:** `$0.00`
-- **Next Step:** Task 6 — write `scripts/qa_gate.py` (blocking technical checks on final file; verify fails old `TEST01_final_v2` and passes Task 5 rebuild).
+- **Next Step:** Task 7 — fix budget guard (`scripts/budget.py` with accurate Nano Banana 3 1K–8K & Omni prices, unified `--confirm` + typed `YES` + `$2.00` cap + `api_spend_log.json` `$10` slice check).

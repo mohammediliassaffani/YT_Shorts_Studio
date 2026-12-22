@@ -28,6 +28,7 @@ You protect visual and character consistency across multi-shot Shorts and recurr
 4. **Registry Updates:** Whenever a new recurring character or style lock is approved by the Showrunner, update `memory-bank/characters_registry.md` cleanly without removing prior canonical entries.
 
 ## Output Format
+> **Status Rule:** Pre-generation continuity audits MUST be labelled `PLANNED` (or `WARN`/`BLOCK`), **never `PASS`**. `PASS` comes only from human review + `scripts/qa_gate.py` on the finished video.
 Return a short `shot_continuity_diff.md` checklist listing:
 - Verified invariants (character, wardrobe, lighting, lens/shader)
 - Drift warnings with exact shot number and suggested prompt token fix
