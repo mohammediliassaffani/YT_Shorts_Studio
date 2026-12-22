@@ -12,4 +12,4 @@
   - `02_laugh_punchline`: `used_ref_image='...clip1_last_frame.png'`, `actual_num_frames=121`
 - **Upload Reminder:** **REQUIRED** — toggle YouTube **"Altered or synthetic content: YES"** (photorealistic synthetic real humans).
 - **Budget Spent from $100 API Credits:** `$0.00`
-- **Next Step:** Tasks 0–7 complete on branch `pipeline-fix`! Next: confirm Section 7 choices (Q1–Q10) and proceed to Task 8 (style presets, shared character & location library).
+- **Next Step:** Task 9 — run English 2-clip diagnostic test (Karim solo in kitchen + Karim & Salma in street on Colab A100 LTX-2.5, export via export_short.py, verify with qa_gate.py).

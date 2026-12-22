@@ -19,6 +19,7 @@ Requirements (Windows 11):
 """
 
 import argparse
+import json
 import math
 import re
 import shutil
@@ -51,6 +52,18 @@ def estimate_clip_cost(
     )
 
 
+VALID_STYLES = ("realistic", "anime", "3d")
+
+
+def load_style_presets(root: Path) -> dict:
+    """Load style presets from `00_SHARED_ASSETS/style_presets.json` if present."""
+    presets_path = root / "00_SHARED_ASSETS" / "style_presets.json"
+    if not presets_path.is_file():
+        return {}
+    data = json.loads(presets_path.read_text(encoding="utf-8"))
+    return dict(data.get("presets") or {})
+
+
 def cmd_new_episode(args: argparse.Namespace) -> int:
     """Create a standardized episode folder and register it in STUDIO_MAP.md."""
     slug = re.sub(r"[^a-zA-Z0-9_-]+", "_", args.name.strip()).strip("_")
@@ -58,7 +71,15 @@ def cmd_new_episode(args: argparse.Namespace) -> int:
         print("[ERROR] Invalid episode name.")
         return 1
 
+    style = args.style.strip().lower()
+    if style not in VALID_STYLES:
+        print(f"[ERROR] Invalid style '{args.style}'. Choose from: {', '.join(VALID_STYLES)}", file=sys.stderr)
+        return 2
+
     root = Path(args.root).resolve()
+    presets = load_style_presets(root)
+    preset_info = presets.get(style, {})
+    ai_label_req = preset_info.get("ai_label", style == "realistic")
     ep_dir = root / "01_EPISODES" / slug
     subfolders = [
         "00_prompts",
@@ -82,14 +103,15 @@ def cmd_new_episode(args: argparse.Namespace) -> int:
         pack_file.write_text(
             f"# {slug}\n\n"
             f"- **Date:** {date.today().isoformat()}\n"
-            f"- **Style:** {args.style}\n"
+            f"- **Style Preset:** `{style}`\n"
+            f"- **AI Label Required:** `{str(bool(ai_label_req)).lower()}`\n"
             f"- **Target Format:** 9:16, 1080x1920, 24 fps\n"
             f"- **Status:** IDEA\n\n"
             f"## 1. Scenario & Shot Plan\n\n"
-            f"(Run `/yt-shorts-director` in Antigravity to populate this pack.)\n\n"
-            f"## 2. Nano Banana 3 Reference Prompts (`01_refs/`)\n\n"
+            f"(Run `/produce-colab-short` or `/yt-shorts-director` in Antigravity to populate this pack.)\n\n"
+            f"## 2. FLUX 3 Keyframe Prompts (`04_api_generated/images/`)\n\n"
             f"## 3. Master Video Prompts (`02_raw_clips/`)\n\n"
-            f"## 4. YouTube Packaging (Title, Description, Hashtags, Thumbnail)\n",
+            f"## 4. Packaging (YouTube Shorts, Instagram Reels, Facebook Reels, TikTok)\n",
             encoding="utf-8",
         )
 
@@ -97,7 +119,7 @@ def cmd_new_episode(args: argparse.Namespace) -> int:
     if studio_map.is_file():
         content = studio_map.read_text(encoding="utf-8")
         if slug not in content:
-            row = f"| `{slug}` | {args.style} | IDEA | `01_EPISODES/{slug}/` |\n"
+            row = f"| `{slug}` | {style} | IDEA | `01_EPISODES/{slug}/` |\n"
             marker = "<!-- EPISODE_ROWS_END -->"
             if marker in content:
                 content = content.replace(marker, row + marker, 1)
@@ -375,7 +397,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_new = sub.add_parser("new-episode", help="Create a new episode folder and register it in STUDIO_MAP.md")
     p_new.add_argument("name", help="Episode folder name (e.g. EP02_moroccan_cat)")
-    p_new.add_argument("--style", default="3D Animation", help="Visual style (3D Animation or Realistic/Cinematic)")
+    p_new.add_argument(
+        "--style",
+        choices=VALID_STYLES,
+        default="realistic",
+        help="Visual style preset: realistic, anime, or 3d (default: realistic)",
+    )
     p_new.add_argument("--root", default=".", help="Studio root folder (default: current directory)")
     p_new.add_argument("--force", action="store_true", help="Recreate missing subfolders if episode already exists")
     p_new.set_defaults(func=cmd_new_episode)

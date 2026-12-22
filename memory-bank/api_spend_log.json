@@ -163,6 +163,246 @@
       "outputs": [
         "01_EPISODES/TEST01_three_friends_street/04_api_generated/videos/colab_ltx25_TEST01_three_friends_street_02_laugh_punchline_dd7a13.mp4"
       ]
+    },
+    {
+      "timestamp": "2026-12-22T12:24:41Z",
+      "episode": "TEST08_library_check",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "loc_kitchen_01",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "requested_resolution": "864x1536",
+      "actual_resolution": "864x1536",
+      "steps": 16,
+      "requested_refs": [],
+      "used_refs": [],
+      "seed": 42,
+      "job_id": "25298ac5967f41c3b4d9ecc0105bc8ab",
+      "outputs": [
+        "01_EPISODES/TEST08_library_check/04_api_generated/images/colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+      ],
+      "verification_passed": true
+    },
+    {
+      "timestamp": "2026-12-22T12:26:25Z",
+      "episode": "TEST08_library_check",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "loc_street_01",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "requested_resolution": "864x1536",
+      "actual_resolution": "864x1536",
+      "steps": 16,
+      "requested_refs": [],
+      "used_refs": [],
+      "seed": 42,
+      "job_id": "8aa372e794264279b6d209aa3329a3b4",
+      "outputs": [
+        "01_EPISODES/TEST08_library_check/04_api_generated/images/colab_flux3_TEST08_library_check_loc_street_01_8aa372.png"
+      ],
+      "verification_passed": true
+    },
+    {
+      "timestamp": "2026-12-22T12:29:38Z",
+      "episode": "TEST08_library_check",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "karim_in_kitchen",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "requested_resolution": "864x1536",
+      "actual_resolution": "864x1536",
+      "steps": 16,
+      "requested_refs": [
+        "TEST08_library_check_karim_in_kitchen_ref1_master.png",
+        "TEST08_library_check_karim_in_kitchen_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+      ],
+      "used_refs": [
+        "TEST08_library_check_karim_in_kitchen_ref1_master.png",
+        "TEST08_library_check_karim_in_kitchen_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+      ],
+      "seed": 42,
+      "job_id": "b9962dd4e68b46429dac14f8642188d7",
+      "outputs": [
+        "01_EPISODES/TEST08_library_check/04_api_generated/images/colab_flux3_TEST08_library_check_karim_in_kitchen_b9962d.png"
+      ],
+      "verification_passed": true
+    },
+    {
+      "timestamp": "2026-12-22T12:32:50Z",
+      "episode": "TEST08_library_check",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "karim_in_street",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "requested_resolution": "864x1536",
+      "actual_resolution": "864x1536",
+      "steps": 16,
+      "requested_refs": [
+        "TEST08_library_check_karim_in_street_ref1_master.png",
+        "TEST08_library_check_karim_in_street_ref2_colab_flux3_TEST08_library_check_loc_street_01_8aa372.png"
+      ],
+      "used_refs": [
+        "TEST08_library_check_karim_in_street_ref1_master.png",
+        "TEST08_library_check_karim_in_street_ref2_colab_flux3_TEST08_library_check_loc_street_01_8aa372.png"
+      ],
+      "seed": 42,
+      "job_id": "2d2634841ffa41048d1b6f2e7cd7368f",
+      "outputs": [
+        "01_EPISODES/TEST08_library_check/04_api_generated/images/colab_flux3_TEST08_library_check_karim_in_street_2d2634.png"
+      ],
+      "verification_passed": true
+    },
+    {
+      "timestamp": "2026-12-22T12:54:35Z",
+      "episode": "TEST08_library_check",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "salma_in_kitchen",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "requested_resolution": "864x1536",
+      "actual_resolution": "864x1536",
+      "steps": 16,
+      "requested_refs": [
+        "TEST08_library_check_salma_in_kitchen_ref1_master.png",
+        "TEST08_library_check_salma_in_kitchen_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+      ],
+      "used_refs": [
+        "TEST08_library_check_salma_in_kitchen_ref1_master.png",
+        "TEST08_library_check_salma_in_kitchen_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+      ],
+      "seed": 42,
+      "job_id": "beb8a71805c04d2f88d79111d04c233b",
+      "outputs": [
+        "01_EPISODES/TEST08_library_check/04_api_generated/images/colab_flux3_TEST08_library_check_salma_in_kitchen_beb8a7.png"
+      ],
+      "verification_passed": true
+    },
+    {
+      "timestamp": "2026-12-22T12:57:50Z",
+      "episode": "TEST08_library_check",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "salma_in_street",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "requested_resolution": "864x1536",
+      "actual_resolution": "864x1536",
+      "steps": 16,
+      "requested_refs": [
+        "TEST08_library_check_salma_in_street_ref1_master.png",
+        "TEST08_library_check_salma_in_street_ref2_colab_flux3_TEST08_library_check_loc_street_01_8aa372.png"
+      ],
+      "used_refs": [
+        "TEST08_library_check_salma_in_street_ref1_master.png",
+        "TEST08_library_check_salma_in_street_ref2_colab_flux3_TEST08_library_check_loc_street_01_8aa372.png"
+      ],
+      "seed": 42,
+      "job_id": "06e9ab13ec864eb38c05392afc7a2429",
+      "outputs": [
+        "01_EPISODES/TEST08_library_check/04_api_generated/images/colab_flux3_TEST08_library_check_salma_in_street_06e9ab.png"
+      ],
+      "verification_passed": true
+    },
+    {
+      "timestamp": "2026-12-22T13:14:35Z",
+      "episode": "TEST08_library_check",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "karim_in_kitchen_v2",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "requested_resolution": "864x1536",
+      "actual_resolution": "864x1536",
+      "steps": 16,
+      "requested_refs": [
+        "TEST08_library_check_karim_in_kitchen_v2_ref1_master.png",
+        "TEST08_library_check_karim_in_kitchen_v2_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+      ],
+      "used_refs": [
+        "TEST08_library_check_karim_in_kitchen_v2_ref1_master.png",
+        "TEST08_library_check_karim_in_kitchen_v2_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+      ],
+      "seed": 108,
+      "job_id": "9b7c0a48257e4b0b8da976a49258376f",
+      "outputs": [
+        "01_EPISODES/TEST08_library_check/04_api_generated/images/colab_flux3_TEST08_library_check_karim_in_kitchen_v2_9b7c0a.png"
+      ],
+      "verification_passed": true
+    },
+    {
+      "timestamp": "2026-12-22T13:17:53Z",
+      "episode": "TEST08_library_check",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "karim_in_street_v2",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "requested_resolution": "864x1536",
+      "actual_resolution": "864x1536",
+      "steps": 16,
+      "requested_refs": [
+        "TEST08_library_check_karim_in_street_v2_ref1_master.png",
+        "TEST08_library_check_karim_in_street_v2_ref2_colab_flux3_TEST08_library_check_loc_street_01_8aa372.png"
+      ],
+      "used_refs": [
+        "TEST08_library_check_karim_in_street_v2_ref1_master.png",
+        "TEST08_library_check_karim_in_street_v2_ref2_colab_flux3_TEST08_library_check_loc_street_01_8aa372.png"
+      ],
+      "seed": 108,
+      "job_id": "90c67e07c2814137bbef25058845a186",
+      "outputs": [
+        "01_EPISODES/TEST08_library_check/04_api_generated/images/colab_flux3_TEST08_library_check_karim_in_street_v2_90c67e.png"
+      ],
+      "verification_passed": true
+    },
+    {
+      "timestamp": "2026-12-22T13:21:10Z",
+      "episode": "TEST08_library_check",
+      "media_type": "image",
+      "model": "flux3-image-klein-colab-l4",
+      "provider": "colab_pro_gdrive_bridge_l4",
+      "clip": "salma_in_kitchen_v2",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.01-0.05",
+      "requested_resolution": "864x1536",
+      "actual_resolution": "864x1536",
+      "steps": 16,
+      "requested_refs": [
+        "TEST08_library_check_salma_in_kitchen_v2_ref1_master.png",
+        "TEST08_library_check_salma_in_kitchen_v2_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+      ],
+      "used_refs": [
+        "TEST08_library_check_salma_in_kitchen_v2_ref1_master.png",
+        "TEST08_library_check_salma_in_kitchen_v2_ref2_colab_flux3_TEST08_library_check_loc_kitchen_01_25298a.png"
+      ],
+      "seed": 108,
+      "job_id": "34c1ac20650c4211980a8cd59efed28e",
+      "outputs": [
+        "01_EPISODES/TEST08_library_check/04_api_generated/images/colab_flux3_TEST08_library_check_salma_in_kitchen_v2_34c1ac.png"
+      ],
+      "verification_passed": true
     }
   ]
 }

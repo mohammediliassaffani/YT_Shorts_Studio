@@ -1,0 +1,22 @@
+{
+  "presets": {
+    "realistic": {
+      "prompt_opening": "Live-action cinematic footage, natural skin texture, soft natural light.",
+      "negative_prompt": null,
+      "ai_label": true,
+      "ai_label_note": "Required on YouTube, Instagram, Facebook, and TikTok for photorealistic synthetic media."
+    },
+    "anime": {
+      "prompt_opening": "Hand-drawn 2D anime animation, clean line art, cel shading.",
+      "negative_prompt": "photorealistic skin, live action, 3D render, subtitles, on-screen text, extra limbs, deformed hands, flickering, mismatched lip sync",
+      "ai_label": false,
+      "ai_label_note": "Optional unless depicting realistic people/events or realistic synthetic voice."
+    },
+    "3d": {
+      "prompt_opening": "Stylized 3D animated film, soft global illumination, expressive faces.",
+      "negative_prompt": "photorealistic skin, live action, subtitles, on-screen text, extra limbs, deformed hands, flickering, mismatched lip sync",
+      "ai_label": false,
+      "ai_label_note": "Optional unless depicting realistic people/events or realistic synthetic voice."
+    }
+  }
+}

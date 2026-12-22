@@ -5,12 +5,13 @@
 ## `char_karim_01` (Karim)
 - **ID:** `char_karim_01`
 - **Name:** Karim
-- **Status:** `MASTERS_GENERATED_IN_EPISODE`
+- **Status:** `APPROVED_IN_LIBRARY`
+- **Style Preset:** `realistic`
 - **Track:** `realistic_cinematic`
 - **Style:** Photorealistic 35mm golden-hour live-action street cinema (real human, non-CGI)
-- **Current Master PNG:** `01_EPISODES/TEST01_three_friends_street/04_api_generated/images/colab_flux3_TEST01_three_friends_street_00_char_karim_master_ad9d0b.png`
-- **Shared Library:** pending Task 8 (`00_SHARED_ASSETS/characters_library/realistic/char_karim_01/`)
-- **Voice Profile:** Warm, relaxed mid-20s Moroccan male voice (natural Darija, ~2.4 wps)
+- **Master PNG:** `00_SHARED_ASSETS/characters_library/realistic/char_karim_01/master.png`
+- **Traits File:** `00_SHARED_ASSETS/characters_library/realistic/char_karim_01/traits.md`
+- **Voice Profile:** Warm, relaxed mid-20s adult English male voice (primary LTX-2.5 route, ~2.4 wps; Darija via Google model fallback if needed)
 - **Appears In:** `TEST01_three_friends_street`
 - **Proportions & Features:** Mid-20s Moroccan man, warm light-olive skin with natural texture, short dark curly hair, neatly trimmed dark beard
 - **Wardrobe Invariants:** Unzipped olive green bomber jacket over crisp white crew-neck cotton t-shirt, dark slim jeans (never swap jacket or remove beard)
@@ -18,12 +19,13 @@
 ## `char_salma_01` (Salma)
 - **ID:** `char_salma_01`
 - **Name:** Salma
-- **Status:** `MASTERS_GENERATED_IN_EPISODE`
+- **Status:** `APPROVED_IN_LIBRARY`
+- **Style Preset:** `realistic`
 - **Track:** `realistic_cinematic`
 - **Style:** Photorealistic 35mm golden-hour live-action street cinema (real human, non-CGI)
-- **Current Master PNG:** `01_EPISODES/TEST01_three_friends_street/04_api_generated/images/colab_flux3_TEST01_three_friends_street_00_char_salma_master_1ee75f.png`
-- **Shared Library:** pending Task 8 (`00_SHARED_ASSETS/characters_library/realistic/char_salma_01/`)
-- **Voice Profile:** Bright, warm mid-20s Moroccan female voice (natural Darija, ~2.4 wps)
+- **Master PNG:** `00_SHARED_ASSETS/characters_library/realistic/char_salma_01/master.png`
+- **Traits File:** `00_SHARED_ASSETS/characters_library/realistic/char_salma_01/traits.md`
+- **Voice Profile:** Bright, warm mid-20s adult English female voice (primary LTX-2.5 route, ~2.4 wps; Darija via Google model fallback if needed)
 - **Appears In:** `TEST01_three_friends_street`
 - **Proportions & Features:** Mid-20s Moroccan woman, warm light-olive skin with natural texture, dark wavy shoulder-length hair, warm smile
 - **Wardrobe Invariants:** Textured mustard yellow knit sweater, tan-brown leather crossbody bag strapped diagonally across chest, dark jeans (never drop bag or swap sweater)
