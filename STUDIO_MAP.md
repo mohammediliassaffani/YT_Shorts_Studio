@@ -11,17 +11,17 @@
 - `memory-bank/` -> `active_context.md`, `characters_registry.md`, `api_spend_log.json` ($10 active API credit ledger)
 - `scripts/yt_shorts_pipeline.py` -> CLI: `new-episode`, `estimate`, `stitch` (`--captions`, `--music`)
 - `scripts/generate_refs_api.py` -> Approval-gated Nano Banana 3 API image generator (`--dry-run` default, `--confirm` required, defaults to `04_api_generated/images/`, logs spend)
-- `scripts/colab_router.py` -> Approval-gated Colab Pro LTX-2.5 bridge (`--dry-run` default, `--confirm` required, `--check`, `--shutdown` after batch to save CU, outputs to `04_api_generated/videos/`)
+- `scripts/colab_router.py` -> Approval-gated Colab Pro router: `--type video` (LTX-2.5 A100 -> `04_api_generated/videos/`) and `--type image` (FLUX 3 Image Klein L4 -> `04_api_generated/images/`); `--dry-run` default, `--confirm` required, `--check`, `--shutdown` after batch to save CU
 - `00_SHARED_ASSETS/` -> `characters_library/`, `style_references/`, `music/`, `sfx/`, `fonts/`
-- `01_EPISODES/` -> One folder per Short (`00_prompts/`, `01_refs/`, `02_raw_clips/`, `03_export/`, `04_api_generated/{images,videos}/`)
+- `01_EPISODES/` -> One folder per Short (`00_prompts/`, `01_refs/`, `02_raw_clips/`, `02_voice/`, `03_final_export/`, `04_api_generated/{images,videos}/`)
 
 ## Specialist Subagents (7 in `.agents/agents/`)
 | Agent | Model | Role |
 | :--- | :--- | :--- |
 | `showrunner` | inherit | Viral English concepts, 0-3s hooks, 30-55s story arcs, series continuity |
 | `prompt-director` | inherit | Nano Banana 3 sheets + Omni 1.2 Flash / Flow / LTX-2.5 prompts (Zero-Drift Lock) |
-| `montage-engineer` | inherit | Windows 11 FFmpeg 9:16 stitching, Whisper captions, audio mixing, HyperFrames ($0) |
-| `budget-auditor` | inherit | $100 API credit guard, dry-run token/USD estimates, Zero-Waste routing |
+| `montage-engineer` | flash | Windows 11 FFmpeg 9:16 stitching, Whisper captions, audio mixing, HyperFrames ($0) |
+| `budget-auditor` | flash | $100 API credit guard, dry-run token/USD estimates, Zero-Waste routing |
 | `continuity-bible-keeper` | flash | Character & visual style continuity across episodes (`characters_registry.md`, `00_SHARED_ASSETS/`) |
 | `retention-packaging-analyst` | flash | 0-3s hooks, end-to-start loops, Shorts safe zones, high-RPM English & analytics |
 | `compliance-policy-auditor` | flash | Pre-publish YPP gatekeeper: originality, GenAI disclosure labels, music carve-outs |
@@ -52,3 +52,5 @@
 | :--- | :--- | :--- | :--- |
 | `TEST01_three_friends_street` | Realistic/Cinematic | EXPORTED | `01_EPISODES/TEST01_three_friends_street/` |
 <!-- EPISODE_ROWS_END -->
+
+> Retired episodes: `EP01_penguin_mint_tea` (and `char_penguin_01`) removed in commit `99dc653`.

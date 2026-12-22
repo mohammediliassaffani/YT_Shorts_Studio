@@ -5,7 +5,7 @@ description: "Master Editing Style Sheet for YouTube Shorts captions, pacing, au
 # 04 - Master Editing Style Sheet
 
 ## Default Channel Look (YouTube Shorts 9:16)
-- **Resolution & FPS:** 1080x1920, 30 fps.
+- **Resolution & FPS:** 1080x1920, 24 fps.
 - **Captions (Whisper `--captions`):** Bold uppercase sans-serif (`Arial` / `Montserrat`), 3 words max per cue, pure white (`#FFFFFF`) with active word highlighted in vibrant yellow (`#FFD700`), thick black outline (`6px`), positioned in the YouTube Shorts safe zone (`MarginV: 360`, clear of right-side icons and bottom title bar).
 - **Audio Mix:** Native dialogue at 0 dB reference; optional background music ducked to `0.10 - 0.14` volume (`--music-vol 0.12`).
 - **Pacing:** Hook in first `0.0s - 2.5s`, fast cuts every `8s - 10s`, zero dead air at clip start.

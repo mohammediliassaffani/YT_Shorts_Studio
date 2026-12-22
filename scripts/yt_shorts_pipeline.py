@@ -4,7 +4,8 @@ YouTube Shorts Zero-Waste Pipeline (Windows 11 / Google Antigravity)
 ====================================================================
 Local $0-cost studio utilities + strictly guarded Gemini API cost estimator:
   1. `new-episode` : Scaffold a new episode folder (00_prompts, 01_refs,
-                     02_raw_clips, 03_export) and register it in STUDIO_MAP.md.
+                     02_raw_clips, 02_voice, 03_final_export,
+                     04_api_generated/{images,videos}) and register it in STUDIO_MAP.md.
   2. `estimate`    : Calculate exact token & USD cost for Gemini Omni 1.2 Flash
                      BEFORE spending a single cent of your $100 API credits.
   3. `stitch`      : Combine numbered clips (from Flow / AI Studio / Colab) into
@@ -89,7 +90,15 @@ def cmd_new_episode(args: argparse.Namespace) -> int:
 
     root = Path(args.root).resolve()
     ep_dir = root / "01_EPISODES" / slug
-    subfolders = ["00_prompts", "01_refs", "02_raw_clips", "03_export"]
+    subfolders = [
+        "00_prompts",
+        "01_refs",
+        "02_raw_clips",
+        "02_voice",
+        "03_final_export",
+        "04_api_generated/images",
+        "04_api_generated/videos",
+    ]
 
     if ep_dir.exists() and not args.force:
         print(f"[INFO] Episode folder already exists: {ep_dir}")
@@ -104,7 +113,7 @@ def cmd_new_episode(args: argparse.Namespace) -> int:
             f"# {slug}\n\n"
             f"- **Date:** {date.today().isoformat()}\n"
             f"- **Style:** {args.style}\n"
-            f"- **Target Format:** 4 x 10s clips (9:16, 1080x1920, English)\n"
+            f"- **Target Format:** 9:16, 1080x1920, 24 fps\n"
             f"- **Status:** IDEA\n\n"
             f"## 1. Scenario & Shot Plan\n\n"
             f"(Run `/yt-shorts-director` in Antigravity to populate this pack.)\n\n"
@@ -276,12 +285,12 @@ def cmd_stitch(args: argparse.Namespace) -> int:
         tmp = Path(tmpdir)
         norm_files = []
 
-        # Normalize every clip to 1080x1920 (9:16), 30fps, stereo 48kHz AAC
+        # Normalize every clip to 1080x1920 (9:16), 24fps, stereo 48kHz AAC
         for idx, clip in enumerate(clips):
             norm = tmp / f"norm_{idx:03d}.mp4"
             vf = (
                 "scale=1080:1920:force_original_aspect_ratio=increase,"
-                "crop=1080:1920,fps=30,format=yuv420p"
+                "crop=1080:1920,fps=24,format=yuv420p"
             )
             cmd = [
                 ffmpeg, "-y", "-i", str(clip),

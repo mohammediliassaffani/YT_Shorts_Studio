@@ -10,7 +10,8 @@
 00_SHARED_ASSETS/
 01_EPISODES/*/01_refs/
 01_EPISODES/*/02_raw_clips/
-01_EPISODES/*/03_export/
+01_EPISODES/*/02_voice/
+01_EPISODES/*/03_final_export/
 01_EPISODES/*/04_api_generated/
 
 # 2. SYSTEM & EDITOR NOISE (WINDOWS 11 / IDES)

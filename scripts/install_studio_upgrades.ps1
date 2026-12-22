@@ -56,7 +56,7 @@ if (Get-Command ffmpeg -ErrorAction SilentlyContinue) {
     }
 }
 
-# 3. Install Context Mode Antigravity plugin (requires Node 24.15.0+ & Git for Windows)
+# 3. Install Context Mode Antigravity plugin (requires Node 24+ & Git for Windows)
 if (-not $SkipPlugin) {
     Write-Host "`n[2/4] Installing Context Mode Antigravity plugin..." -ForegroundColor Yellow
     if (Get-Command agy -ErrorAction SilentlyContinue) {

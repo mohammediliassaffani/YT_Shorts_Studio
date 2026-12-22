@@ -12,8 +12,8 @@ Assemble a finished YouTube Short locally at `$0.00` API cost.
 3. Ask the user if they want:
    - Whisper auto-captions (`--captions`)
    - Background music from `00_SHARED_ASSETS\music\` (`--music`)
-4. Run `yt_shorts_pipeline.py stitch`:
+4. Run `yt_shorts_pipeline.py stitch` (basic local 24 fps `libx264` stitcher; full Phase 4 mastering — NVENC, two-pass `-14 LUFS`, dual captions, and technical QA audit — will be handled by dedicated mastering/QA steps in upcoming `export_short.py` / `qa_gate.py`):
    ```powershell
-   python scripts\yt_shorts_pipeline.py stitch --input-dir "01_EPISODES\<episode>\02_raw_clips" --output "01_EPISODES\<episode>\03_export\<episode>_final.mp4" --captions
+   python scripts\yt_shorts_pipeline.py stitch --input-dir "01_EPISODES\<episode>\02_raw_clips" --output "01_EPISODES\<episode>\03_final_export\<episode>_final.mp4" --captions
    ```
 5. Update `STUDIO_MAP.md` status for this episode to `EXPORTED` and update `memory-bank/active_context.md`.

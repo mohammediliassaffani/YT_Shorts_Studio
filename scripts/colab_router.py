@@ -197,7 +197,6 @@ def colab_request(
         "Authorization": f"Bearer {token}",
         "Accept": "application/json",
         "User-Agent": "YT-Shorts-Studio-ColabRouter/2.0",
-        "ngrok-skip-browser-warning": "true",
     }
     data: bytes | None = None
     if payload is not None:
