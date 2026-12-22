@@ -39,7 +39,7 @@ Run a complete, gated, universal YouTube Short production pipeline supporting **
    - `compliance-policy-auditor`: pre-publish YPP originality, accurate **GenAI disclosure label** (`ai_disclosure_required: true` for Realistic/Live-Action, `false` for Stylized 3D/Anime unless depicting real people/events), and music clearance (`policy_clearance.json`).
    - **Physics & Spatial Blocking Gate (`film-crew` pre-flight):** enforce prop separation, max 1–2 physical interactions per clip with explicit `start-point -> trajectory -> target-object` wording, and patch any drift/morphing risks.
 3. **Write `01_EPISODES\<EP_NAME>\00_prompts\prompt_pack.md`** enforcing `.agents/rules/03-prompt-standards.md`:
-   - **(a) Keyframe Prompts — `FLUX 3 Image Klein` (`768x1344`, default `16` steps):**
+   - **(a) Keyframe Prompts — `FLUX 3 Image Klein` (`864x1536`, default `16` steps):**
      - **Individual Character Masters:** `00_char_<name>_master` for every NEW character in the episode (reuse library PNGs for returning cast).
      - **FLUX 3 Prompt Upsampler (`pup`) Always Runs on Diffusers L4:** Send short, clear natural-language requests referencing `"the first image"`, `"the second image"`, etc. Do **NOT** pass raw `[y_min, x_min, y_max, x_max]` bracket arrays into a `pup`-enabled request (because `pup` expects plain prose and can rewrite or break brackets; save structured bounding-box JSON for if/when using an external LLM + `--no-pup`). Because `pup` downscales references when 3+ refs are passed (~512×512), always repeat key outfit and prop traits in words too.
      - **Multi-Reference Addressing (Up to 10 Refs):** Pass ordered `--ref-image` files and refer to them positionally inside requests sent *into* the upsampler (`"the first image"`, `"the second image"`, ...); `<ref_image_0>`..`<ref_image_9>` are the reference tokens produced inside the *upsampled* final caption (or used directly only when bypassing `pup`).
@@ -58,7 +58,7 @@ Run a complete, gated, universal YouTube Short production pipeline supporting **
        - *Prop lock:* `[locked hero prop shape, material, color, and key details — with explicit negative guardrails against unwanted prop substitutions]`.
      - Speech pacing `2.2–2.8 wps`, ending with a `0.5–1.0s` silent reaction tail and 1:1 Zero-Drift Lock.
    - **(c) YouTube SEO Packaging (`youtube-seo-optimize`):** title (<60 chars), entity-rich description, tags, hashtags, pinned comment.
-4. **Phase 1 Pre-Flight Prevention Checklist:** Verify exact aspect ratio & resolution (`768x1344` FLUX 3, `576x1024` LTX-2.5 two-stage), `8n+1` frame counts, matching cast count across every chained clip prompt, verbatim repeated wardrobe/prop locks, and zero unapproved API calls (`$0.00` default).
+4. **Phase 1 Pre-Flight Prevention Checklist:** Verify exact aspect ratio & resolution (`864x1536` FLUX 3, `576x1024` LTX-2.5 two-stage), `8n+1` frame counts, matching cast count across every chained clip prompt, verbatim repeated wardrobe/prop locks, and zero unapproved API calls (`$0.00` default).
 5. Update `STUDIO_MAP.md` (`PROMPTS_READY`) and `memory-bank/active_context.md`.
 
 ## Phase 2 — Lean Keyframe Images Batch (Colab Pro L4 — FLUX 3 Image Klein)

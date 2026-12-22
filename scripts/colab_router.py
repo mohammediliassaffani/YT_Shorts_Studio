@@ -25,7 +25,9 @@ import argparse
 import http.client
 import json
 import os
+import shlex
 import shutil
+import subprocess
 import sys
 import time
 import urllib.error
@@ -73,8 +75,8 @@ MEDIA_CONFIG: dict[str, dict[str, Any]] = {
         "provider": "colab_pro_gdrive_bridge_l4",
         "est_cu": "~0.01-0.05 CU",
         "est_cu_short": "~0.01-0.05",
-        "default_width": 768,
-        "default_height": 1344,
+        "default_width": 864,
+        "default_height": 1536,
         "dim_multiple": 16,
         "poll_interval": 2,
         "output_subdir": "images",
@@ -262,6 +264,8 @@ def print_quote_table(
     frames: int,
     steps: int,
     seed: int,
+    ref_strength: float,
+    frame_rate: float,
     ref_images: list[Path],
     bridge_dir: Path,
     base_url: str | None,
@@ -277,7 +281,10 @@ def print_quote_table(
     out_subdir = cfg["output_subdir"]
     out_dir_display = f"01_EPISODES/{episode}/04_api_generated/{out_subdir}/"
     if media_type == "video":
-        dims_display = f"{width}x{height} | {frames} frames | seed {seed}"
+        dims_display = (
+            f"{width}x{height} | {frames} frames @ {frame_rate:g} fps | "
+            f"ref_strength {ref_strength:g} | seed {seed}"
+        )
         default_ref_label = "None (text-to-video)"
         name_label = "Clip"
     else:
@@ -328,19 +335,196 @@ def print_quote_table(
     print(border)
 
 
+def _parse_int(value: Any) -> int | None:
+    if value is None:
+        return None
+    text = str(value).strip()
+    if not text or text.upper() == "N/A":
+        return None
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+
+def probe_media(path: Path, media_type: str) -> dict[str, Any]:
+    """Measure real media dimensions (and video frame count) using ffprobe."""
+    ffprobe = shutil.which("ffprobe")
+    if not ffprobe:
+        raise RuntimeError("ffprobe not found on PATH; cannot verify output media.")
+
+    cmd = [ffprobe, "-v", "error"]
+    entries = "stream=width,height"
+    if media_type == "video":
+        cmd.append("-count_frames")
+        entries = "stream=width,height,nb_read_frames,nb_frames,r_frame_rate"
+    cmd.extend(["-select_streams", "v:0", "-show_entries", entries, "-of", "json", str(path)])
+
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0:
+        raise RuntimeError(
+            f"ffprobe failed on {path.name}: {(proc.stderr or proc.stdout).strip()}"
+        )
+    try:
+        data = json.loads(proc.stdout)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(f"ffprobe returned invalid JSON for {path.name}: {exc}") from None
+
+    streams = data.get("streams") or []
+    if not streams:
+        raise RuntimeError(f"ffprobe found no video/image stream in {path.name}.")
+
+    stream = streams[0]
+    width = _parse_int(stream.get("width"))
+    height = _parse_int(stream.get("height"))
+    frames = None
+    if media_type == "video":
+        frames = _parse_int(stream.get("nb_read_frames"))
+        if frames is None:
+            frames = _parse_int(stream.get("nb_frames"))
+
+    return {
+        "width": width,
+        "height": height,
+        "frames": frames,
+        "r_frame_rate": stream.get("r_frame_rate") if media_type == "video" else None,
+    }
+
+
+def verify_job_output(
+    *,
+    media_type: str,
+    requested_width: int,
+    requested_height: int,
+    requested_frames: int | None,
+    requested_refs: list[str],
+    probed: dict[str, Any],
+    status_resp: dict[str, Any],
+) -> list[str]:
+    """Compare ffprobe-measured output and server ref telemetry against the request."""
+    mismatches: list[str] = []
+    actual_w = probed.get("width")
+    actual_h = probed.get("height")
+    if actual_w != requested_width or actual_h != requested_height:
+        mismatches.append(
+            f"Resolution mismatch: requested {requested_width}x{requested_height}, "
+            f"measured {actual_w}x{actual_h} via ffprobe."
+        )
+
+    if media_type == "video":
+        actual_frames = probed.get("frames")
+        if actual_frames != requested_frames:
+            mismatches.append(
+                f"Frame count mismatch: requested {requested_frames}, "
+                f"measured {actual_frames} via ffprobe "
+                f"(server reported {status_resp.get('actual_num_frames')!r})."
+            )
+        if requested_refs:
+            used_ref = status_resp.get("used_ref_image")
+            if used_ref != requested_refs[0]:
+                mismatches.append(
+                    f"Reference mismatch: requested {requested_refs[0]!r}, "
+                    f"server reported used_ref_image={used_ref!r}."
+                )
+    else:
+        if requested_refs:
+            used_refs = status_resp.get("used_refs")
+            if not isinstance(used_refs, list) or used_refs != requested_refs:
+                mismatches.append(
+                    f"Reference list mismatch: requested {requested_refs!r}, "
+                    f"server reported used_refs={used_refs!r}."
+                )
+    return mismatches
+
+
+def format_command(
+    *,
+    media_type: str,
+    episode: str,
+    raw_clip: str,
+    width: int,
+    height: int,
+    frames: int,
+    steps: int,
+    seed: int,
+    ref_strength: float,
+    frame_rate: float,
+    ref_images: list[Path],
+    prompt: str,
+    is_live: bool,
+    token: str,
+) -> str:
+    """Build a reproducible CLI command string (never includes COLAB_API_TOKEN)."""
+    parts = [
+        "python",
+        "scripts/colab_router.py",
+        "--type",
+        media_type,
+        "--episode",
+        episode,
+        "--clip",
+        raw_clip,
+        "--width",
+        str(width),
+        "--height",
+        str(height),
+        "--seed",
+        str(seed),
+    ]
+    if media_type == "video":
+        parts.extend(
+            [
+                "--frames",
+                str(frames),
+                "--frame-rate",
+                f"{frame_rate:g}",
+                "--ref-strength",
+                f"{ref_strength:g}",
+            ]
+        )
+    else:
+        parts.extend(["--steps", str(steps)])
+    for ref in ref_images:
+        parts.extend(["--ref-image", str(ref)])
+    parts.extend(["--prompt", prompt])
+    if is_live:
+        parts.append("--confirm")
+    cmd = " ".join(shlex.quote(p) for p in parts)
+    return redact_secret(cmd, token)
+
+
+def write_sidecar_json(
+    sidecar_path: Path,
+    payload: dict[str, Any],
+    token: str,
+) -> None:
+    """Persist redacted run metadata beside the downloaded output file."""
+    raw = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
+    sidecar_path.write_text(redact_secret(raw, token), encoding="utf-8")
+
+
 def append_colab_spend_log(
     path: Path,
     *,
     media_type: str,
     episode: str,
     clip_stem: str,
-    width: int,
-    height: int,
-    frames: int | None,
+    requested_width: int,
+    requested_height: int,
+    actual_width: int | None,
+    actual_height: int | None,
+    requested_frames: int | None,
+    actual_frames: int | None,
     steps: int | None,
+    frame_rate: float | None,
+    ref_strength: float | None,
+    requested_refs: list[str],
+    used_refs: list[str],
     seed: int,
     job_id: str,
     output_rel_path: str,
+    verification_passed: bool,
+    mismatches: list[str],
 ) -> dict[str, Any]:
     """Append a $0.00 Colab Pro run entry while preserving API spend totals."""
     cfg = MEDIA_CONFIG[media_type]
@@ -352,6 +536,11 @@ def append_colab_spend_log(
         calls = []
         credit_slice = DEFAULT_CREDIT_SLICE_USD
 
+    actual_res = (
+        f"{actual_width}x{actual_height}"
+        if actual_width is not None and actual_height is not None
+        else "unknown"
+    )
     entry: dict[str, Any] = {
         "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "episode": episode,
@@ -362,15 +551,24 @@ def append_colab_spend_log(
         "count": 1,
         "est_usd": 0.0,
         "est_colab_cu": cfg["est_cu_short"],
-        "resolution": f"{width}x{height}",
+        "requested_resolution": f"{requested_width}x{requested_height}",
+        "actual_resolution": actual_res,
     }
-    if media_type == "video" and frames is not None:
-        entry["frames"] = frames
-    elif media_type == "image" and steps is not None:
+    if media_type == "video":
+        entry["requested_frames"] = requested_frames
+        entry["actual_frames"] = actual_frames
+        entry["frame_rate"] = frame_rate
+        entry["ref_image_strength"] = ref_strength
+    elif steps is not None:
         entry["steps"] = steps
+    entry["requested_refs"] = requested_refs
+    entry["used_refs"] = used_refs
     entry["seed"] = seed
     entry["job_id"] = job_id
     entry["outputs"] = [output_rel_path]
+    entry["verification_passed"] = verification_passed
+    if mismatches:
+        entry["mismatches"] = mismatches
 
     calls.append(entry)
     ledger = {
@@ -481,11 +679,31 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
         )
         return 2
 
-    if media_type == "video" and args.frames <= 0:
-        print("Error: --frames must be a positive integer.", file=sys.stderr)
-        return 2
-    if media_type == "image" and args.steps <= 0:
-        print("Error: --steps must be a positive integer.", file=sys.stderr)
+    if media_type == "video":
+        if args.frames < 25 or args.frames > 257 or (args.frames - 1) % 8 != 0:
+            print(
+                f"Error: --frames ({args.frames}) must satisfy (frames - 1) % 8 == 0 "
+                "and be in range 25-257 (e.g. 97, 121, 145, 193, 241).",
+                file=sys.stderr,
+            )
+            return 2
+        if not (0.1 <= args.ref_strength <= 1.0):
+            print(
+                f"Error: --ref-strength ({args.ref_strength}) must be between 0.1 and 1.0.",
+                file=sys.stderr,
+            )
+            return 2
+        if args.frame_rate <= 0:
+            print(
+                f"Error: --frame-rate ({args.frame_rate}) must be a positive number.",
+                file=sys.stderr,
+            )
+            return 2
+    if media_type == "image" and (args.steps < 4 or args.steps > 16):
+        print(
+            f"Error: --steps ({args.steps}) must be between 4 and 16 for FLUX 3 Image Klein.",
+            file=sys.stderr,
+        )
         return 2
 
     episode = args.episode.strip()
@@ -532,11 +750,31 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
         frames=args.frames,
         steps=args.steps,
         seed=args.seed,
+        ref_strength=args.ref_strength,
+        frame_rate=args.frame_rate,
         ref_images=ref_images,
         bridge_dir=bridge_dir,
         base_url=base_url,
         token_configured=bool(token),
     )
+
+    command_str = format_command(
+        media_type=media_type,
+        episode=episode,
+        raw_clip=raw_clip,
+        width=width,
+        height=height,
+        frames=args.frames,
+        steps=args.steps,
+        seed=args.seed,
+        ref_strength=args.ref_strength,
+        frame_rate=args.frame_rate,
+        ref_images=ref_images,
+        prompt=prompt,
+        is_live=is_live,
+        token=token,
+    )
+    print(f"Command: {command_str}")
 
     prompt_preview = prompt if len(prompt) <= 180 else prompt[:177] + "..."
     print(f"Prompt: {prompt_preview}")
@@ -546,6 +784,8 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
         )
         print(
             f"Video payload fields: num_frames={args.frames}, "
+            f"frame_rate={args.frame_rate:g}, "
+            f"ref_image_strength={args.ref_strength:g}, "
             f"ref_image_filename={preview_ref_name!r}"
         )
 
@@ -582,8 +822,10 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
             "width": width,
             "height": height,
             "num_frames": args.frames,
+            "frame_rate": args.frame_rate,
             "seed": args.seed,
             "ref_image_filename": copied_ref_names[0] if copied_ref_names else None,
+            "ref_image_strength": args.ref_strength,
         }
     else:
         submit_payload = {
@@ -613,8 +855,8 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
         )
         return 1
 
-    poll_interval = int(cfg["poll_interval"])
-    print(f"Job submitted: {job_id} (polling every {poll_interval}s)")
+    poll_interval = float(cfg["poll_interval"])
+    print(f"Job submitted: {job_id} (polling every {poll_interval:g}s)")
     encoded_job_id = urllib.parse.quote(job_id, safe="")
     poll_deadline = time.monotonic() + JOB_POLL_TIMEOUT_SECONDS
     status_resp: dict[str, Any] = {}
@@ -695,22 +937,107 @@ def cmd_generate(args: argparse.Namespace, bridge_dir: Path, token: str) -> int:
     shutil.copy2(bridge_output_path, dest_path)
     dest_rel = format_rel(dest_path)
 
+    try:
+        probed = probe_media(dest_path, media_type)
+    except RuntimeError as exc:
+        print(f"Error: Failed to inspect downloaded {media_type}: {exc}", file=sys.stderr)
+        return 1
+
+    mismatches = verify_job_output(
+        media_type=media_type,
+        requested_width=width,
+        requested_height=height,
+        requested_frames=args.frames if media_type == "video" else None,
+        requested_refs=copied_ref_names,
+        probed=probed,
+        status_resp=status_resp,
+    )
+    mismatches = [redact_secret(m, token) for m in mismatches]
+    verification_passed = not mismatches
+
+    if media_type == "video":
+        server_used_ref = status_resp.get("used_ref_image")
+        used_refs_list = [str(server_used_ref)] if server_used_ref else []
+    else:
+        raw_used_refs = status_resp.get("used_refs")
+        used_refs_list = [str(r) for r in raw_used_refs] if isinstance(raw_used_refs, list) else []
+
+    sidecar_path = dest_path.with_suffix(".json")
+    sidecar_payload: dict[str, Any] = {
+        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "command": command_str,
+        "media_type": media_type,
+        "episode": episode,
+        "clip": clip_stem,
+        "job_id": job_id,
+        "output_file": output_filename,
+        "requested": {
+            "width": width,
+            "height": height,
+            "frames": args.frames if media_type == "video" else None,
+            "steps": args.steps if media_type == "image" else None,
+            "seed": args.seed,
+            "frame_rate": args.frame_rate if media_type == "video" else None,
+            "ref_strength": args.ref_strength if media_type == "video" else None,
+            "ref_images": copied_ref_names,
+            "prompt": prompt,
+        },
+        "actual": {
+            "width": probed.get("width"),
+            "height": probed.get("height"),
+            "frames": probed.get("frames"),
+            "r_frame_rate": probed.get("r_frame_rate"),
+            "server_actual_num_frames": status_resp.get("actual_num_frames"),
+            "used_ref_image": status_resp.get("used_ref_image"),
+            "used_refs": status_resp.get("used_refs"),
+            "final_caption": status_resp.get("final_caption"),
+            "server_status": status_resp.get("status"),
+        },
+        "verification_passed": verification_passed,
+        "mismatches": mismatches,
+    }
+    write_sidecar_json(sidecar_path, sidecar_payload, token)
+
     append_colab_spend_log(
         SPEND_LOG_PATH,
         media_type=media_type,
         episode=episode,
         clip_stem=clip_stem,
-        width=width,
-        height=height,
-        frames=args.frames if media_type == "video" else None,
+        requested_width=width,
+        requested_height=height,
+        actual_width=probed.get("width"),
+        actual_height=probed.get("height"),
+        requested_frames=args.frames if media_type == "video" else None,
+        actual_frames=probed.get("frames"),
         steps=args.steps if media_type == "image" else None,
+        frame_rate=args.frame_rate if media_type == "video" else None,
+        ref_strength=args.ref_strength if media_type == "video" else None,
+        requested_refs=copied_ref_names,
+        used_refs=used_refs_list,
         seed=args.seed,
         job_id=job_id,
         output_rel_path=dest_rel,
+        verification_passed=verification_passed,
+        mismatches=mismatches,
     )
 
     print(f"\nSaved {media_type} to: {dest_rel}")
+    print(f"Saved sidecar metadata to: {format_rel(sidecar_path)}")
     print(f"Logged $0.00 Colab ({cfg['gpu_label']}) run to: {format_rel(SPEND_LOG_PATH)}")
+    if media_type == "video":
+        print(
+            f"ffprobe check: {probed.get('width')}x{probed.get('height')}, "
+            f"requested_frames={args.frames}, actual_frames={probed.get('frames')}"
+        )
+    else:
+        print(f"ffprobe check: {probed.get('width')}x{probed.get('height')}")
+
+    if mismatches:
+        print("\nVERIFICATION FAILED (hard stop):", file=sys.stderr)
+        for m in mismatches:
+            print(f"  - {m}", file=sys.stderr)
+        return 1
+
     print(
         "\nReminder: When you finish your Colab batch, run:\n"
         f"  python scripts/colab_router.py --type {media_type} --shutdown\n"
@@ -754,25 +1081,37 @@ def build_parser() -> argparse.ArgumentParser:
         "--width",
         type=int,
         default=None,
-        help="Width (default: 576 multiple of 64 for video; 768 multiple of 16 for image).",
+        help="Width (default: 576 multiple of 64 for video; 864 multiple of 16 for image).",
     )
     gen_group.add_argument(
         "--height",
         type=int,
         default=None,
-        help="Height (default: 1024 multiple of 64 for video; 1344 multiple of 16 for image).",
+        help="Height (default: 1024 multiple of 64 for video; 1536 multiple of 16 for image).",
     )
     gen_group.add_argument(
         "--frames",
         type=int,
         default=121,
-        help="Video frame count for --type video (default: 121).",
+        help="Video frame count for --type video (must satisfy (frames - 1) %% 8 == 0, range 25-257, default: 121).",
     )
     gen_group.add_argument(
         "--steps",
         type=int,
         default=16,
-        help="Diffusion step count for --type image (default: 16 for FLUX 3 Image Klein).",
+        help="Diffusion step count for --type image (range 4-16, default: 16 for FLUX 3 Image Klein).",
+    )
+    gen_group.add_argument(
+        "--ref-strength",
+        type=float,
+        default=1.0,
+        help="Reference image conditioning strength for --type video (0.1-1.0, default: 1.0).",
+    )
+    gen_group.add_argument(
+        "--frame-rate",
+        type=float,
+        default=24.0,
+        help="Video frame rate for --type video (default: 24.0).",
     )
     gen_group.add_argument("--seed", type=int, default=42, help="Random seed (default: 42).")
     gen_group.add_argument(

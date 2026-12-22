@@ -12,4 +12,4 @@
   - `02_laugh_punchline`: `used_ref_image='...clip1_last_frame.png'`, `actual_num_frames=121`
 - **Upload Reminder:** **REQUIRED** — toggle YouTube **"Altered or synthetic content: YES"** (photorealistic synthetic real humans).
 - **Budget Spent from $100 API Credits:** `$0.00`
-- **Next Step:** Task 4 — make `colab_router.py` strict (`ffprobe` actual frames, non-zero exit on mismatch, `8n+1`/div-64 validation, `--ref-strength`, `--frame-rate`, image default `864x1536`, save exact command JSON, unit tests).
+- **Next Step:** Task 5 — write `scripts/export_short.py` (reproducible 24 fps NVENC montage, exact last frame, speech-onset trim, ambience bed, two-pass `-14 LUFS`, script-driven ASS captions, Reels copy).
