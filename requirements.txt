@@ -1,0 +1,10 @@
+# YT_Shorts_Studio — Local Windows .venv dependencies (Python 3.14.3)
+# Verified installed in .venv on 2026-12-22
+# Note: scripts/colab_router.py uses Python stdlib only.
+# Note: scripts/generate_refs_api.py uses google-genai and python-dotenv.
+# Note: faster-whisper is NOT installed and intentionally omitted (captions move to script-driven ASS in Task 5).
+google-genai==3.12.0
+google-auth==2.63.7
+python-dotenv==1.2.4
+requests==2.34.2
+pydantic==2.14.4
