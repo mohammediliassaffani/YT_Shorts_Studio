@@ -28,17 +28,10 @@ import tempfile
 from datetime import date
 from pathlib import Path
 
-# Verified Gemini Omni 1.2 Flash Paid API rates (USD)
-INPUT_PRICE_PER_1M = 1.50
-VIDEO_OUTPUT_PRICE_PER_1M = 12.00
-TOKENS_PER_REF_IMAGE = 259
-
-TOKENS_PER_SECOND = {
-    "360p": 1931,
-    "720p": 5792,
-    "1080p": 8688,
-    "4k": 17376,
-}
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+import budget  # noqa: E402
 
 
 def estimate_clip_cost(
@@ -48,37 +41,14 @@ def estimate_clip_cost(
     ref_images: int = 4,
     clips: int = 1,
 ) -> dict:
-    """Estimate exact tokens and USD cost for Omni 1.2 Flash API calls."""
-    res = resolution.lower()
-    if res not in TOKENS_PER_SECOND:
-        raise ValueError(f"Unsupported resolution '{resolution}'. Choose from: {', '.join(TOKENS_PER_SECOND)}")
-    if not (3 <= duration_sec <= 15):
-        raise ValueError("Duration must be between 3 and 15 seconds for Omni 1.2 Flash.")
-    if not (0 <= ref_images <= 6):
-        raise ValueError("Omni 1.2 Flash supports 0 to 6 reference images per request.")
-
-    # ~1.35 tokens per English word
-    prompt_tokens = math.ceil(prompt_words * 1.35)
-    image_tokens = ref_images * TOKENS_PER_REF_IMAGE
-    input_tokens_per_clip = prompt_tokens + image_tokens
-    output_tokens_per_clip = duration_sec * TOKENS_PER_SECOND[res]
-
-    input_cost_per_clip = (input_tokens_per_clip / 1_000_000) * INPUT_PRICE_PER_1M
-    output_cost_per_clip = (output_tokens_per_clip / 1_000_000) * VIDEO_OUTPUT_PRICE_PER_1M
-    total_per_clip = input_cost_per_clip + output_cost_per_clip
-    grand_total = total_per_clip * clips
-
-    return {
-        "resolution": res,
-        "duration_sec": duration_sec,
-        "clips": clips,
-        "input_tokens_per_clip": input_tokens_per_clip,
-        "output_tokens_per_clip": output_tokens_per_clip,
-        "input_cost_per_clip": input_cost_per_clip,
-        "output_cost_per_clip": output_cost_per_clip,
-        "total_per_clip": total_per_clip,
-        "grand_total": grand_total,
-    }
+    """Delegate Omni 1.2 Flash cost estimation to shared scripts/budget.py."""
+    return budget.estimate_omni_clip_cost(
+        duration_sec=duration_sec,
+        resolution=resolution,
+        prompt_words=prompt_words,
+        ref_images=ref_images,
+        clips=clips,
+    )
 
 
 def cmd_new_episode(args: argparse.Namespace) -> int:
@@ -150,17 +120,27 @@ def cmd_estimate(args: argparse.Namespace) -> int:
         ref_images=args.images,
         clips=args.clips,
     )
+    ledger = budget.load_spend_log(budget.SPEND_LOG_PATH)
+    credit_slice = ledger["credit_slice_usd"]
+    spent_so_far = ledger["total_spent_usd"]
+    remaining_before = ledger["remaining_usd"]
+    remaining_after = round(remaining_before - stats["grand_total"], 4)
+
     print("\n=== Gemini Omni 1.2 Flash Cost Estimate (DRY RUN - $0.00 SPENT) ===")
+    print(f"Pricing date   : {budget.PRICING_DATE}")
     print(f"Clips          : {stats['clips']} x {stats['duration_sec']}s @ {stats['resolution']}")
     print(f"Input / clip   : {stats['input_tokens_per_clip']:,} tokens (${stats['input_cost_per_clip']:.4f})")
     print(f"Output / clip  : {stats['output_tokens_per_clip']:,} tokens (${stats['output_cost_per_clip']:.4f})")
     print(f"Cost / clip    : ${stats['total_per_clip']:.4f}")
     print(f"TOTAL ESTIMATE : ${stats['grand_total']:.2f} USD")
-    if stats["grand_total"] > args.max_cost:
+    print(f"Spent so far   : ${spent_so_far:.4f} / ${credit_slice:.2f} active slice (remaining: ${remaining_before:.4f})")
+    if stats["grand_total"] > args.max_cost + 1e-9:
         print(f"[BLOCKED] Exceeds safety cap of ${args.max_cost:.2f}! Reduce clips/resolution or raise --max-cost.")
         return 2
-    remaining = max(0.0, 100.0 - stats["grand_total"])
-    print(f"Safety cap     : OK (under ${args.max_cost:.2f} | ~${remaining:.2f} left out of $100)")
+    if stats["grand_total"] > remaining_before + 1e-9:
+        print(f"[BLOCKED] Exceeds remaining credit slice (${remaining_before:.4f} left of ${credit_slice:.2f})!")
+        return 2
+    print(f"Safety cap     : OK (under ${args.max_cost:.2f} | ~${remaining_after:.2f} projected left of ${credit_slice:.2f} slice)")
     print("Tip: Test prompts at 360p in Flow (free 1080p upscale <=10s) or AI Studio Pro quota first.\n")
     return 0
 
@@ -375,16 +355,16 @@ def cmd_stitch(args: argparse.Namespace) -> int:
     return 0
 
 
-def confirm_paid_spend(estimated_usd: float, max_cost: float) -> bool:
-    """Reusable safety gate for any future paid Gemini API script."""
-    if estimated_usd > max_cost:
-        print(f"[BLOCKED] Estimated cost ${estimated_usd:.2f} exceeds --max-cost ${max_cost:.2f}.")
-        return False
-    answer = input(
-        f"CONFIRM PAID API CALL: This will spend ~${estimated_usd:.2f} from your $100 credits. "
-        "Type YES to proceed: "
-    ).strip()
-    return answer == "YES"
+def confirm_paid_spend(estimated_usd: float, max_cost: float = budget.DEFAULT_MAX_COST_USD) -> bool:
+    """Delegate paid API confirmation gate to shared scripts/budget.py."""
+    allowed, msg = budget.check_and_confirm_paid_spend(
+        est_usd=estimated_usd,
+        max_cost=max_cost,
+        is_live=True,
+    )
+    if not allowed:
+        print(f"[BLOCKED] {msg}")
+    return allowed
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -406,7 +386,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_est.add_argument("--clips", type=int, default=4, help="Number of clips in your Short (default: 4)")
     p_est.add_argument("--words", type=int, default=350, help="Approx prompt word count (default: 350)")
     p_est.add_argument("--images", type=int, default=4, help="Reference images per clip (0-6, default: 4)")
-    p_est.add_argument("--max-cost", type=float, default=3.00, help="Hard safety cap in USD (default: 3.00)")
+    p_est.add_argument(
+        "--max-cost",
+        type=float,
+        default=budget.DEFAULT_MAX_COST_USD,
+        help=f"Hard safety cap in USD (default: {budget.DEFAULT_MAX_COST_USD:.2f})",
+    )
     p_est.set_defaults(func=cmd_estimate)
 
     p_stitch = sub.add_parser("stitch", help="Stitch clips in a folder into a 1080x1920 9:16 YouTube Short ($0 cost)")

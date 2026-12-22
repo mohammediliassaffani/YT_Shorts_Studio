@@ -31,16 +31,20 @@ from typing import Any
 
 from dotenv import load_dotenv
 
+_SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(_SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPTS_DIR))
+import budget  # noqa: E402
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 ENV_PATH = PROJECT_ROOT / ".env"
-SPEND_LOG_PATH = PROJECT_ROOT / "memory-bank" / "api_spend_log.json"
+SPEND_LOG_PATH = budget.SPEND_LOG_PATH
 
 DEFAULT_MODEL = "gemini-nano-banana-3"
-PRICE_PER_IMAGE_USD = 0.0336
-ACTIVE_CREDIT_SLICE_USD = 10.00
+ACTIVE_CREDIT_SLICE_USD = budget.ACTIVE_CREDIT_SLICE_USD
 MAX_REFS = 14
 VALID_ASPECTS = ("9:16", "1:1", "3:4")
-VALID_RESOLUTIONS = ("1K", "2K", "4K", "8K")
+VALID_RESOLUTIONS = tuple(budget.NANO_BANANA_3_USD_BY_SIZE.keys())
 VALID_THINKING_LEVELS = ("minimal", "medium", "high")
 API_OUTPUT_SUBDIR = "04_api_generated"
 API_MEDIA_SUBDIRS = {
@@ -152,22 +156,8 @@ def guess_mime_type(path: Path) -> str:
 
 
 def load_spend_log(path: Path) -> dict[str, Any]:
-    """Load spend ledger and recompute exact cumulative spend from recorded calls."""
-    if not path.is_file():
-        return {
-            "credit_slice_usd": ACTIVE_CREDIT_SLICE_USD,
-            "total_spent_usd": 0.0,
-            "calls": [],
-        }
-    data = json.loads(path.read_text(encoding="utf-8"))
-    calls = list(data.get("calls", []))
-    credit_slice = float(data.get("credit_slice_usd", ACTIVE_CREDIT_SLICE_USD))
-    cumulative = round(sum(float(c.get("est_usd", 0.0)) for c in calls), 6)
-    return {
-        "credit_slice_usd": credit_slice,
-        "total_spent_usd": cumulative,
-        "calls": calls,
-    }
+    """Load spend ledger via shared budget guard."""
+    return budget.load_spend_log(path)
 
 
 def append_spend_log(
@@ -180,25 +170,17 @@ def append_spend_log(
     aspect: str,
     outputs: list[str],
 ) -> dict[str, Any]:
-    """Append a confirmed API spend entry and persist formatted JSON ledger."""
-    ledger = load_spend_log(path)
-    entry = {
-        "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "episode": episode,
-        "model": model,
-        "count": count,
-        "est_usd": round(est_usd, 4),
-        "resolution": resolution,
-        "aspect": aspect,
-        "outputs": outputs,
-    }
-    ledger["calls"].append(entry)
-    ledger["total_spent_usd"] = round(
-        sum(float(c.get("est_usd", 0.0)) for c in ledger["calls"]), 4
+    """Append a confirmed API spend entry via shared budget guard."""
+    return budget.append_spend_log(
+        path,
+        episode=episode,
+        model=model,
+        count=count,
+        est_usd=est_usd,
+        resolution=resolution,
+        aspect=aspect,
+        outputs=outputs,
     )
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(ledger, indent=2) + "\n", encoding="utf-8")
-    return ledger
 
 
 def build_jobs(args: argparse.Namespace) -> list[ImageJob]:
@@ -311,6 +293,11 @@ def print_cost_table(
     mode_label = "CONFIRMED LIVE API CALL" if is_live else "DRY RUN — $0.00 SPENT"
     key_status = "Configured (hidden)" if api_key_configured else "MISSING in .env"
 
+    if len(all_res) == 1:
+        unit_price_display = f"${budget.nano_banana_image_price(all_res[0]):.4f} / image ({all_res[0]})"
+    else:
+        unit_price_display = "per-size (see scripts/budget.py)"
+
     rows = [
         ("Mode", mode_label),
         ("Model", model),
@@ -318,7 +305,8 @@ def print_cost_table(
         ("Resolution / Aspect", f"{', '.join(all_res)} / {', '.join(all_aspects)}"),
         ("Reference images", ref_summary),
         ("Number of images", str(total_images)),
-        ("Unit price", f"${PRICE_PER_IMAGE_USD:.4f} / image"),
+        ("Unit price", unit_price_display),
+        ("Pricing date", budget.PRICING_DATE),
         ("Estimated run cost", f"${est_usd:.4f}"),
         ("Cumulative spend so far", f"${cumulative_spend:.4f}"),
         ("Active API credit slice", f"${credit_slice_usd:.4f}"),
@@ -434,8 +422,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--max-cost",
         type=float,
-        default=2.00,
-        help="Hard per-run USD safety cap (default: 2.00)",
+        default=budget.DEFAULT_MAX_COST_USD,
+        help=f"Hard per-run USD safety cap (default: {budget.DEFAULT_MAX_COST_USD:.2f})",
     )
     parser.add_argument(
         "--dry-run",
@@ -450,9 +438,9 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def main() -> int:
+def main(argv: list[str] | None = None, input_fn=input) -> int:
     parser = build_parser()
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     # Load .env without printing or overriding existing environment secrets
     load_dotenv(dotenv_path=ENV_PATH, override=False)
@@ -466,8 +454,9 @@ def main() -> int:
         return 1
 
     all_outputs = [p for j in jobs for p in j.out_paths]
+    all_resolutions = [j.resolution for j in jobs for _ in j.out_paths]
     total_images = len(all_outputs)
-    est_usd = round(total_images * PRICE_PER_IMAGE_USD, 4)
+    est_usd = budget.estimate_nano_banana_cost(all_resolutions)
     episode = detect_episode(all_outputs, args.episode)
 
     ledger = load_spend_log(SPEND_LOG_PATH)
@@ -488,31 +477,22 @@ def main() -> int:
         api_key_configured=api_key_configured,
     )
 
-    # Gate 1: Safe-by-default dry run
-    if not is_live:
-        print(
-            "[DRY RUN] No API call made ($0.00 spent). "
-            "Review the quote above and re-run with --confirm ONLY after explicit user approval."
-        )
-        return 0
-
-    # Gate 2: Hard per-run cap
-    if est_usd > args.max_cost:
-        print(
-            f"[BLOCKED] Estimated cost ${est_usd:.4f} exceeds --max-cost ${args.max_cost:.2f}. "
-            "No API call made.",
-            file=sys.stderr,
-        )
-        return 1
-
-    # Gate 3: Active $10.00 API credit slice cap
-    if cumulative_spend + est_usd > credit_slice_usd + 1e-9:
-        remaining = max(0.0, credit_slice_usd - cumulative_spend)
-        print(
-            f"[BLOCKED] Estimated cost ${est_usd:.4f} exceeds remaining credit slice "
-            f"${remaining:.4f} (cap: ${credit_slice_usd:.2f}). No API call made.",
-            file=sys.stderr,
-        )
+    # Unified Gate: dry-run, --max-cost, $10 credit slice cap, AND typed YES confirmation
+    allowed, reason = budget.check_and_confirm_paid_spend(
+        est_usd=est_usd,
+        max_cost=args.max_cost,
+        is_live=is_live,
+        spend_log_path=SPEND_LOG_PATH,
+        input_fn=input_fn,
+    )
+    if not allowed:
+        if reason == "dry_run":
+            print(
+                "[DRY RUN] No API call made ($0.00 spent). "
+                "Review the quote above and re-run with --confirm (and type YES) ONLY after explicit user approval."
+            )
+            return 0
+        print(f"[BLOCKED] {reason}", file=sys.stderr)
         return 1
 
     # Gate 4: API key presence
@@ -535,6 +515,7 @@ def main() -> int:
     )
 
     completed_outputs: list[str] = []
+    completed_resolutions: list[str] = []
     res_label = ",".join(sorted({j.resolution for j in jobs}))
     aspect_label = ",".join(sorted({j.aspect for j in jobs}))
     error_occurred = False
@@ -561,6 +542,7 @@ def main() -> int:
                 out_path.write_bytes(img_bytes)
                 rel_out = format_path_display(out_path)
                 completed_outputs.append(rel_out)
+                completed_resolutions.append(job.resolution)
                 print(f"[SAVED] {rel_out} ({len(img_bytes):,} bytes)")
     except Exception as exc:
         error_occurred = True
@@ -570,7 +552,7 @@ def main() -> int:
         print(f"[ERROR] Generation failed: {err_msg}", file=sys.stderr)
     finally:
         if completed_outputs:
-            actual_est = round(len(completed_outputs) * PRICE_PER_IMAGE_USD, 4)
+            actual_est = budget.estimate_nano_banana_cost(completed_resolutions)
             updated = append_spend_log(
                 path=SPEND_LOG_PATH,
                 episode=episode,
