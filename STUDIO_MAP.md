@@ -51,7 +51,7 @@
 | Episode ID | Style | Status | Path |
 | :--- | :--- | :--- | :--- |
 | `TEST01_three_friends_street` | Realistic/Cinematic | EXPORTED | `01_EPISODES/TEST01_three_friends_street/` |
-| `TEST09_diag_english` | realistic | IDEA | `01_EPISODES/TEST09_diag_english/` |
+| `TEST09_diag_english` | realistic | QA_PASSED_DIAGNOSTIC | `01_EPISODES/TEST09_diag_english/` |
 <!-- EPISODE_ROWS_END -->
 
 > Retired episodes: `EP01_penguin_mint_tea` (and `char_penguin_01`) removed in commit `99dc653`.

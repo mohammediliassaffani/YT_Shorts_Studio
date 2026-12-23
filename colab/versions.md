@@ -28,14 +28,26 @@
 
 ## 2. LTX-2.5 Distilled (Colab Pro A100 High-RAM)
 
-- **Notebook (repo copy):** `colab/YT_Shorts_LTX25_Server.ipynb`
+- **Notebook (repo copy):** `colab/YT_Shorts_LTX25_Server.ipynb` (v2.1; Drive copy: `YT_Shorts_LTX25_Server_v2.ipynb`)
 - **Code repo:** `https://github.com/Lightricks/LTX-2.git`
-- **Code commit:** `c3a7efb18256cba2d76cc32f5b47811d7c9ad642` (`v1.6.3`, 2026-11-24) — *(**UNTESTED** new baseline; TEST01's HEAD commit was unknown)*
+- **Code commit:** `c3a7efb18256cba2d76cc32f5b47811d7c9ad642` (`v1.6.3`, 2026-11-24) — **Reproduced (2026-12-22, Task 9 A100 run)**
 - **Weights repo:** `Lightricks/LTX-2.5`
-- **Weights revision:** `69ecadd4932572caf956135d41cbcdbd697aa442` — *(**UNTESTED** until next A100 session)*
+- **Weights revision:** `69ecadd4932572caf956135d41cbcdbd697aa442` — **Reproduced (2026-12-22, Task 9 A100 run)**
 - **Video VAE choice:** keep `vae/ltx-2.5-video-vae-conv-bf16.safetensors` (convolutional VAE; avoids `natten` and custom PyTorch wheel builds).
-- **Pending `pip freeze` capture on next working A100 session:**
-  - `fastapi`, `uvicorn`, `huggingface_hub`, `pydantic`, `av`, `scipy`, `einops`, `safetensors`, `accelerate`, and transitive deps.
+- **Exact Python pins — Reproduced (2026-12-22, Task 9 A100 run via `/health` on `NVIDIA A100-SXM4-40GB`):**
+  - `torch==2.14.1+cu130`
+  - `transformers==5.14.1`
+  - `diffusers==0.43.0`
+  - `huggingface-hub==1.33.0`
+  - `accelerate==1.16.0`
+  - `safetensors==0.8.0`
+  - `fastapi==0.168.1`
+  - `uvicorn==0.58.0`
+  - `pydantic==2.14.4`
+  - `av==19.1.0`
+  - `scipy==1.16.3`
+  - `einops==0.8.2`
+- **Tunnel note (empirical, 2026-12-22):** Cloudflare quick tunnels (`trycloudflare.com`) dropped mid-session with HTTP 530 / DNS `NXDOMAIN`; running the remaining clips directly in a Colab cell writing straight to `YT_Shorts_Bridge/outputs/videos/` completed reliably with zero tunnel dependency.
 
 ## 3. Local Windows 11 PC
 

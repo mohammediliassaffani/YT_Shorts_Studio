@@ -1,0 +1,66 @@
+{
+  "episode": "TEST09_diag_english",
+  "style_preset": "realistic",
+  "ai_label": true,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "min_duration_s": 7.0,
+  "audio_offset_ms": 0,
+  "make_reels_copy": true,
+  "output_name": "03_final_export/TEST09_diag_english_final.mp4",
+  "reels_output_name": "03_final_export/TEST09_diag_english_final_reels.mp4",
+  "clips": [
+    {
+      "path": "02_raw_clips/01_kitchen_s108.mp4",
+      "trim_start": 1.0,
+      "trim_end": 0.375,
+      "join": "start"
+    },
+    {
+      "path": "02_raw_clips/02_street_s7.mp4",
+      "trim_start": 0.75,
+      "trim_end": 0.0,
+      "join": "cut"
+    }
+  ],
+  "ambience": null,
+  "music": null,
+  "loudness": {
+    "I": -14.0,
+    "TP": -1.5,
+    "LRA": 11.0
+  },
+  "captions": {
+    "output_ass": "03_final_export/captions.ass",
+    "font_name": "Arial",
+    "primary_size": 72,
+    "secondary_size": 42,
+    "primary_margin_v": 480,
+    "secondary_margin_v": 410,
+    "primary_color": "&H0026C8FF",
+    "secondary_color": "&H00FFFFFF",
+    "lines": [
+      {
+        "start": 0.25,
+        "end": 0.80,
+        "primary": "Wait..."
+      },
+      {
+        "start": 0.85,
+        "end": 2.35,
+        "primary": "Where did my keys go?"
+      },
+      {
+        "start": 3.95,
+        "end": 4.75,
+        "primary": "Oh come on,"
+      },
+      {
+        "start": 4.78,
+        "end": 6.35,
+        "primary": "you left them right in the door!"
+      }
+    ]
+  }
+}

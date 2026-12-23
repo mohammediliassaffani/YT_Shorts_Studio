@@ -403,6 +403,35 @@
         "01_EPISODES/TEST08_library_check/04_api_generated/images/colab_flux3_TEST08_library_check_salma_in_kitchen_v2_34c1ac.png"
       ],
       "verification_passed": true
+    },
+    {
+      "timestamp": "2026-12-22T15:02:49Z",
+      "episode": "TEST09_diag_english",
+      "media_type": "video",
+      "model": "ltx-2.5-distilled-fp8-colab-a100",
+      "provider": "colab_pro_gdrive_bridge_a100",
+      "clip": "clip1_kitchen_s42",
+      "count": 1,
+      "est_usd": 0.0,
+      "est_colab_cu": "~0.2-0.5",
+      "requested_resolution": "576x1024",
+      "actual_resolution": "576x1024",
+      "requested_frames": 121,
+      "actual_frames": 121,
+      "frame_rate": 24.0,
+      "ref_image_strength": 1.0,
+      "requested_refs": [
+        "TEST09_diag_english_clip1_kitchen_s42_kf1_karim_kitchen.png"
+      ],
+      "used_refs": [
+        "TEST09_diag_english_clip1_kitchen_s42_kf1_karim_kitchen.png"
+      ],
+      "seed": 42,
+      "job_id": "1989df0cf2b14f8ab284ba67e650b905",
+      "outputs": [
+        "01_EPISODES/TEST09_diag_english/04_api_generated/videos/colab_ltx25_TEST09_diag_english_clip1_kitchen_s42_1989df.mp4"
+      ],
+      "verification_passed": true
     }
   ]
 }

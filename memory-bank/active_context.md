@@ -1,15 +1,13 @@
 # Active Context
 
-- **Last Updated:** 2026-12-22
-- **Current Episode:** `TEST01_three_friends_street` (Realistic/Cinematic live-action — 3 Moroccan friends Karim, Salma & Youssef walking down a golden-hour sunlit boulevard, Moroccan Darija coffee banter)
-- **Current Stage:** `EXPORTED_V2` — **LTX-2.5 v2.0 Full-Length Run Complete (`241f + 121f` verified)!** Colab A100 auto-shut down cleanly (`status: shutting_down`).
-- **Final v2 Deliverables (`01_EPISODES/TEST01_three_friends_street/`):**
-  - Final Short v2: `03_final_export/TEST01_three_friends_street_final_v2.mp4` (`1080x1920`, `h264_nvenc`, `yuv420p`, `24 fps`, `nb_frames=361`, **`15.10s`**, measured **`-14.0 LUFS` integrated**, **`-1.0 dBFS` true peak**, zero black frames, dual Darija/English ASS captions, metadata stripped; note: opening `0–1s` measured `-66.4 dB` and first caption starts at `2.65s`, to be fixed in Tasks 5–6)
-  - Hook Strip v2: `03_final_export/first3s_hook_strip_v2.png`
-  - Raw Clips (`02_raw_clips/`): `01_banter_walk.mp4` (`241f`, `10.04s`), `02_laugh_punchline.mp4` (`121f`, `5.04s`)
-- **Verified LTX-2.5 v2.0 Telemetry:**
-  - `01_banter_walk`: `used_ref_image='...clip1_start_s108_224e73.png'`, `actual_num_frames=241`
-  - `02_laugh_punchline`: `used_ref_image='...clip1_last_frame.png'`, `actual_num_frames=121`
-- **Upload Reminder:** **REQUIRED** — toggle YouTube **"Altered or synthetic content: YES"** (photorealistic synthetic real humans).
+- **Last Updated:** 2026-12-23
+- **Current Episode:** `TEST09_diag_english` (Task 9 English diagnostic — Realistic/Cinematic, Karim solo kitchen + Karim & Salma street, winning pair `clip1_kitchen_s108` + `clip2_street_s7`)
+- **Current Stage:** `QA_PASSED_DIAGNOSTIC` — **LTX-2.5 v2.1 A100 Run Verified (`6/6` clips, `121f` each, English 6/6 clear, `qa_gate.py` 9/9 PASS)!** Colab A100 auto-shut down cleanly (`runtime.unassign()`).
+- **TEST09 Deliverables (`01_EPISODES/TEST09_diag_english/`):**
+  - Final Short: `03_final_export/TEST09_diag_english_final.mp4` (`1080x1920`, `h264_nvenc`, `yuv420p`, `24 fps`, `191f` / `7.958s`, `-13.6 LUFS`, `-3.3 dBFS`, opening `-22.2 dB`, speech onset `0.457s`, `qa_gate.py` 9/9 PASS, `human_approved: null`)
+  - Reels Copy: `03_final_export/TEST09_diag_english_final_reels.mp4` (`13.59 MB`, AAC `125.6 kbps`)
+  - Report: `diagnostic_results.md`, `03_final_export/qa_report.json`
+- **Previous Baseline:** `TEST01_three_friends_street` originals untouched (`EXPORTED_V2`); Task 5 rebuild passed `qa_gate.py`.
+- **Upload Reminder:** **REQUIRED** — toggle **"Altered or synthetic content: YES"** on YouTube, Instagram, Facebook & TikTok for `realistic`.
 - **Budget Spent from $100 API Credits:** `$0.00`
-- **Next Step:** Task 9 — run English 2-clip diagnostic test (Karim solo in kitchen + Karim & Salma in street on Colab A100 LTX-2.5, export via export_short.py, verify with qa_gate.py).
+- **Next Step:** Task 11 — Publishing Checklist (YouTube Shorts, Instagram Reels, Facebook Reels, TikTok); Task 10 A2Vid optional since English passed 6/6.
