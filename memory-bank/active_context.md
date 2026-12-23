@@ -10,4 +10,4 @@
 - **Previous Baseline:** `TEST01_three_friends_street` originals untouched (`EXPORTED_V2`); Task 5 rebuild passed `qa_gate.py`.
 - **Upload Reminder:** **REQUIRED** — toggle **"Altered or synthetic content: YES"** on YouTube, Instagram, Facebook & TikTok for `realistic`.
 - **Budget Spent from $100 API Credits:** `$0.00`
-- **Next Step:** Task 11 — Publishing Checklist (YouTube Shorts, Instagram Reels, Facebook Reels, TikTok); Task 10 A2Vid optional since English passed 6/6.
+- **Next Step:** Tasks 0–9 & 11 complete on `pipeline-fix` (Task 10 A2Vid optional since English passed 6/6). Ready for first real 15–20s English pilot Short (or optional Task 12 WSL2 Colab CLI / merge `pipeline-fix` to `main`).

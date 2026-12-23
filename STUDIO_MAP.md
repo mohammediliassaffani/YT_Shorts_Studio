@@ -12,6 +12,7 @@
 - `scripts/yt_shorts_pipeline.py` -> CLI: `new-episode`, `estimate`, `stitch` (`--captions`, `--music`)
 - `scripts/generate_refs_api.py` -> Approval-gated Nano Banana 3 API image generator (`--dry-run` default, `--confirm` required, defaults to `04_api_generated/images/`, logs spend)
 - `scripts/colab_router.py` -> Approval-gated Colab Pro router: `--type video` (LTX-2.5 A100 -> `04_api_generated/videos/`) and `--type image` (FLUX 3 Image Klein L4 -> `04_api_generated/images/`); `--dry-run` default, `--confirm` required, `--check`, `--shutdown` after batch to save CU
+- `publish_checklist.md` & `scripts/check_publish_ready.py` -> 4-platform pre-publish checklist (YT/IG/FB/TikTok) & blocking validator (`a`–`g`, `qa_gate PASS` + `human_approved: true`)
 - `00_SHARED_ASSETS/` -> `characters_library/`, `style_references/`, `music/`, `sfx/`, `fonts/`
 - `01_EPISODES/` -> One folder per Short (`00_prompts/`, `01_refs/`, `02_raw_clips/`, `02_voice/`, `03_final_export/`, `04_api_generated/{images,videos}/`)
 
