@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-22T15:02:49Z",
+  "command": "python scripts/colab_router.py --type video --episode TEST09_diag_english --clip clip1_kitchen_s42 --width 576 --height 1024 --seed 42 --frames 121 --frame-rate 24 --ref-strength 1 --ref-image '01_EPISODES\\TEST09_diag_english\\01_refs\\kf1_karim_kitchen.png' --prompt 'Live-action cinematic footage, natural skin texture, soft natural light. A static, eye-level medium close-up, front-facing, in a warm sunlit kitchen. Karim, a mid-20s Moroccan man with warm light-olive skin and natural skin texture, short dense dark curly hair, neatly trimmed dark beard, wearing an unzipped olive green bomber jacket over a crisp white crew-neck cotton t-shirt and dark slim jeans, stands facing the camera. Immediately from 0.0 seconds, audible sunlit kitchen room tone, soft fabric rustle, and faint outdoor birds are heard. After a brief 0.8-second beat, Karim pats the front pockets of his olive green bomber jacket with both hands, eyebrows rising with a puzzled look, and speaks clearly in a natural, slightly worried adult English voice: \"Wait... where did my keys go?\" His mouth closes completely and he glances left and right for a calm 1-second silent reaction hold. No music, no on-screen text, no captions. Keep Karim'\"'\"'s exact face, curly dark hair, trimmed beard, unzipped olive green bomber jacket, and white t-shirt 100% locked from the starting frame.' --confirm",
+  "media_type": "video",
+  "episode": "TEST09_diag_english",
+  "clip": "clip1_kitchen_s42",
+  "job_id": "1989df0cf2b14f8ab284ba67e650b905",
+  "output_file": "colab_ltx25_TEST09_diag_english_clip1_kitchen_s42_1989df.mp4",
+  "requested": {
+    "width": 576,
+    "height": 1024,
+    "frames": 121,
+    "steps": null,
+    "seed": 42,
+    "frame_rate": 24.0,
+    "ref_strength": 1.0,
+    "ref_images": [
+      "TEST09_diag_english_clip1_kitchen_s42_kf1_karim_kitchen.png"
+    ],
+    "prompt": "Live-action cinematic footage, natural skin texture, soft natural light. A static, eye-level medium close-up, front-facing, in a warm sunlit kitchen. Karim, a mid-20s Moroccan man with warm light-olive skin and natural skin texture, short dense dark curly hair, neatly trimmed dark beard, wearing an unzipped olive green bomber jacket over a crisp white crew-neck cotton t-shirt and dark slim jeans, stands facing the camera. Immediately from 0.0 seconds, audible sunlit kitchen room tone, soft fabric rustle, and faint outdoor birds are heard. After a brief 0.8-second beat, Karim pats the front pockets of his olive green bomber jacket with both hands, eyebrows rising with a puzzled look, and speaks clearly in a natural, slightly worried adult English voice: \"Wait... where did my keys go?\" His mouth closes completely and he glances left and right for a calm 1-second silent reaction hold. No music, no on-screen text, no captions. Keep Karim's exact face, curly dark hair, trimmed beard, unzipped olive green bomber jacket, and white t-shirt 100% locked from the starting frame."
+  },
+  "actual": {
+    "width": 576,
+    "height": 1024,
+    "frames": 121,
+    "r_frame_rate": "24/1",
+    "server_actual_num_frames": 121,
+    "used_ref_image": "TEST09_diag_english_clip1_kitchen_s42_kf1_karim_kitchen.png",
+    "used_refs": null,
+    "final_caption": null,
+    "server_status": "done"
+  },
+  "verification_passed": true,
+  "mismatches": []
+}

@@ -1,13 +1,11 @@
 # Active Context
 
-- **Last Updated:** 2026-12-23
-- **Current Episode:** `TEST09_diag_english` (Task 9 English diagnostic — Realistic/Cinematic, Karim solo kitchen + Karim & Salma street, winning pair `clip1_kitchen_s108` + `clip2_street_s7`)
-- **Current Stage:** `QA_PASSED_DIAGNOSTIC` — **LTX-2.5 v2.1 A100 Run Verified (`6/6` clips, `121f` each, English 6/6 clear, `qa_gate.py` 9/9 PASS)!** Colab A100 auto-shut down cleanly (`runtime.unassign()`).
-- **TEST09 Deliverables (`01_EPISODES/TEST09_diag_english/`):**
-  - Final Short: `03_final_export/TEST09_diag_english_final.mp4` (`1080x1920`, `h264_nvenc`, `yuv420p`, `24 fps`, `191f` / `7.958s`, `-13.6 LUFS`, `-3.3 dBFS`, opening `-22.2 dB`, speech onset `0.457s`, `qa_gate.py` 9/9 PASS, `human_approved: null`)
-  - Reels Copy: `03_final_export/TEST09_diag_english_final_reels.mp4` (`13.59 MB`, AAC `125.6 kbps`)
-  - Report: `diagnostic_results.md`, `03_final_export/qa_report.json`
-- **Previous Baseline:** `TEST01_three_friends_street` originals untouched (`EXPORTED_V2`); Task 5 rebuild passed `qa_gate.py`.
-- **Upload Reminder:** **REQUIRED** — toggle **"Altered or synthetic content: YES"** on YouTube, Instagram, Facebook & TikTok for `realistic`.
+- **Last Updated:** 2026-12-24
+- **Current Episode:** `EP01_the_fee_meeting` (Format A winner: Stylized `3d` Office Comedy — Mara & Doug inside one fictional company; `PLANNED`, awaiting L4 Batch 1)
+- **Current Stage:** `PROMPTS_READY` — `char_mara_01`, `char_doug_01`, and `loc_office_conf_01` trait files written + `EP01_the_fee_meeting/00_prompts/prompt_pack.md` ready; L4 Batch 1 dry-run quoted (`$0.00` GCP API).
+- **Previous Completed Baselines:**
+  - `TEST09_diag_english`: `QA_PASSED_DIAGNOSTIC` (`LTX-2.5 v2.1`, English 6/6 clear, `qa_gate.py` 9/9 PASS, `human_approved: null`)
+  - `TEST01_three_friends_street`: originals untouched (`EXPORTED_V2`)
+- **AI Disclosure Rule (ALL Styles):** Platform realism checkboxes (`true` for `realistic`, `false` for stylized `3d`/`anime`) + **mandatory LTX-2.x written disclosure (`[O10]`)** in every description and channel bio (`"Animated with AI tools."`).
 - **Budget Spent from $100 API Credits:** `$0.00`
-- **Next Step:** Tasks 0–9 & 11 complete on `pipeline-fix` (Task 10 A2Vid optional since English passed 6/6). Ready for first real 15–20s English pilot Short (or optional Task 12 WSL2 Colab CLI / merge `pipeline-fix` to `main`).
+- **Next Step:** User picks fictional company name (`FeeCorp` / `Surcharge Labs` / `VexCo`), starts `YT_Shorts_FLUX3_Server_v2.ipynb` on Colab Pro L4, and replies OK to run L4 Batch 1 (4 Mara + 4 Doug + 2 Office Room = 10 imgs @ `864x1536`).
