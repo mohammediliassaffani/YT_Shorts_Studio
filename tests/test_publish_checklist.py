@@ -28,6 +28,7 @@ def valid_realistic_checklist() -> dict:
             "facebook_reels": True,
             "tiktok": True,
         },
+        "written_ai_disclosure_in_bio_and_desc": True,
         "ai_label_reason": "Photorealistic synthetic humans.",
         "story_distinctness_note": "New cafe twist about a dropped phone, completely distinct from the last five episodes.",
         "no_unconsented_likeness_or_voice": True,
@@ -117,10 +118,33 @@ class TestPublishChecklist(unittest.TestCase):
         self.assertEqual(proc.returncode, 1, msg=proc.stdout + proc.stderr)
         self.assertIn("BLOCK", proc.stdout)
 
+    def test_3d_without_ltx_written_disclosure_refused(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            cl = copy.deepcopy(valid_realistic_checklist())
+            cl["style_preset"] = "3d"
+            cl["ai_labels"] = {k: False for k in cl["ai_labels"]}
+            cl["ai_label_reason"] = "Stylized 3D office satire."
+            cl["written_ai_disclosure_in_bio_and_desc"] = False
+            proc = self._run_validator(td, cl, valid_qa_report())
+            self.assertEqual(proc.returncode, 1, msg=f"3d without written LTX disclosure should fail: {proc.stdout}")
+            self.assertIn("written_ai_disclosure_in_bio_and_desc", proc.stdout)
+
     def test_publish_checklist_doc_covers_all_four_platforms_and_deadlines(self) -> None:
         self.assertTrue(DOC.is_file())
         text = DOC.read_text(encoding="utf-8")
-        for token in ("YouTube", "Instagram", "Facebook", "TikTok", "2027", "Dec 4, 2026", "C2PA", "SynthID"):
+        for token in (
+            "YouTube",
+            "Instagram",
+            "Facebook",
+            "TikTok",
+            "2027",
+            "Dec 4, 2026",
+            "C2PA",
+            "SynthID",
+            "LTX-2.x",
+            "W-8BEN",
+            "Article 12",
+        ):
             self.assertIn(token, text, msg=f"Missing required term '{token}' in publish_checklist.md")
 
 

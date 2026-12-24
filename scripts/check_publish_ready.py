@@ -26,6 +26,7 @@ def build_blank_template(episode: str) -> dict[str, Any]:
         "audience": "",
         "audience_reason": "",
         "ai_labels": {p: None for p in PLATFORMS},
+        "written_ai_disclosure_in_bio_and_desc": None,
         "ai_label_reason": "",
         "story_distinctness_note": "",
         "no_unconsented_likeness_or_voice": None,
@@ -91,6 +92,10 @@ def evaluate_publish_readiness(
         if _is_nonempty_str(preset) and preset.strip() in ("anime", "3d"):
             if not _is_nonempty_str(label_reason, min_len=5):
                 b_issues.append(f"{preset.strip()} preset requires a non-empty ai_label_reason")
+        if checklist.get("written_ai_disclosure_in_bio_and_desc") is not True:
+            b_issues.append(
+                "written_ai_disclosure_in_bio_and_desc must be true for ALL styles (LTX-2.x License FAQ [O10])"
+            )
         checks["b_style_and_ai_labels"] = {
             "pass": len(b_issues) == 0,
             "detail": "OK (all 4 platforms set)" if not b_issues else "; ".join(b_issues),

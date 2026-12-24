@@ -29,6 +29,7 @@ If **any** required field below is missing, empty, or fails, return `status: "BL
    - Preset must be one of `realistic`, `anime`, or `3d`.
    - `realistic`: AI label **`true` (YES) required on ALL 4 platforms** (`youtube_shorts`, `instagram_reels`, `facebook_reels`, `tiktok`). Flag Montage Engineer to keep the direct AI-label overlay zone clear of burned-in captions.
    - `anime` / `3d`: explicit boolean decision for all 4 platforms + non-empty `ai_label_reason` (stylized non-realistic animation is generally exempt unless depicting realistic people/events or realistic synthetic voice).
+   - **ALL styles (`realistic`, `anime`, `3d`):** Require `written_ai_disclosure_in_bio_and_desc: true` per the **LTX-2.x License FAQ `[O10]`** (include a clear line such as `"Animated with AI tools."` in every description and channel bio).
    - Future API reminders: YouTube `videos.insert` (`privacyStatus: "private"`, `selfDeclaredMadeForKids: false`, `containsSyntheticMedia`); Instagram Graph API (professional account, `media_type="REELS"`, `is_ai_generated`).
 3. **(c) Story Distinctness (July 2025 / July 2026 Inauthentic Content Rules):** One concrete sentence explaining how this episode differs from the last 5 episodes in `STUDIO_MAP.md`. Flag recycled templates or stitched unrelated AI clips.
 4. **(d) Likeness & Voice Consent:** `no_unconsented_likeness_or_voice` must be `true` (zero real person's face or voice without consent).
@@ -51,6 +52,7 @@ Return a concise JSON clearance block (`policy_clearance.json` payload) for the 
     "facebook_reels": false,
     "tiktok": false
   },
+  "written_ai_disclosure_in_bio_and_desc": true,
   "overlay_safe_zone_warning": false,
   "music_license_risk": "NONE | CHECK | BLOCK",
   "ai_provenance_preserved": true,
