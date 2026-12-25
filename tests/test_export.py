@@ -267,6 +267,119 @@ class TestExportShort(unittest.TestCase):
         ).strip()
         self.assertTrue(br.isdigit() and int(br) <= 145000, msg=f"Unexpected Reels audio bitrate: {br}")
 
+    def test_dynamic_pop_captions_speaker_styles_pass_qa_ass_parser(self) -> None:
+        import qa_gate as qg
+
+        ass_path = self.ep_dir / "03_final_export" / "test_styles.ass"
+        count = es.write_ass_file(
+            ass_path,
+            {
+                "pop_in": True,
+                "primary_margin_v": 470,
+                "lines": [
+                    {"start": 0.10, "end": 1.20, "style": "Primary", "primary": "Nobody leaves."},
+                    {"start": 1.30, "end": 2.40, "style": "SpeakerB", "primary": "We charge for chairs."},
+                    {"start": 2.50, "end": 3.50, "style": "Punch", "primary": "FORTY DOLLARS."},
+                ],
+            },
+            title="POP_TEST",
+        )
+        self.assertEqual(count, 3)
+        text = ass_path.read_text(encoding="utf-8")
+        self.assertIn("Style: SpeakerB,", text)
+        self.assertIn("Style: Punch,", text)
+        self.assertIn(r"\fscx88\fscy88", text)
+        res = qg.check_ass_captions(ass_path, 4.0)
+        self.assertTrue(res["pass"], msg=res)
+        self.assertEqual(set(res["measured"]["used_styles"]), {"Primary", "SpeakerB", "Punch"})
+
+    def test_per_clip_zoom_preserves_exact_frame_count(self) -> None:
+        clip1 = self.ep_dir / "02_raw_clips" / "z1.mp4"
+        _make_tone_clip(clip1, "blue", 48, 440)
+        cfg_path = self.ep_dir / "03_final_export" / "export_zoom.json"
+        cfg_path.write_text(
+            json.dumps(
+                {
+                    "fps": 24,
+                    "width": 1080,
+                    "height": 1920,
+                    "output_name": "03_final_export/out_zoom.mp4",
+                    "clips": [
+                        {
+                            "path": "02_raw_clips/z1.mp4",
+                            "trim_start": 0.0,
+                            "trim_end": 0.0,
+                            "zoom_start": 1.0,
+                            "zoom_end": 1.15,
+                            "zoom_y": 0.35,
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc = es.main(["export", "--config", str(cfg_path), "--no-nvenc"])
+        self.assertEqual(rc, 0)
+        info = es.probe_video_info(self.ep_dir / "03_final_export" / "out_zoom.mp4")
+        self.assertEqual(info["nb_read_frames"], 48)
+
+    def test_sfx_requires_license_and_mixes_cleanly(self) -> None:
+        clip1 = self.ep_dir / "02_raw_clips" / "s1.mp4"
+        _make_tone_clip(clip1, "green", 48, 440)
+        sfx_wav = self.ep_dir / "02_raw_clips" / "hit.wav"
+        ffmpeg = shutil.which("ffmpeg")
+        assert ffmpeg is not None
+        subprocess.run(
+            [
+                ffmpeg, "-y", "-v", "error", "-f", "lavfi",
+                "-i", "sine=frequency=880:duration=0.25",
+                "-ar", "48000", "-ac", "2", str(sfx_wav),
+            ],
+            check=True,
+        )
+
+        # Missing license -> exit 2
+        bad_cfg = self.ep_dir / "03_final_export" / "export_sfx_bad.json"
+        bad_cfg.write_text(
+            json.dumps(
+                {
+                    "clips": [{"path": "02_raw_clips/s1.mp4"}],
+                    "sfx": [{"path": "02_raw_clips/hit.wav", "at_s": 0.2, "volume_db": -6}],
+                }
+            ),
+            encoding="utf-8",
+        )
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            rc_bad = es.main(["export", "--config", str(bad_cfg), "--no-nvenc"])
+        self.assertEqual(rc_bad, 2)
+        self.assertIn("license", err.getvalue().lower())
+
+        # Valid license -> exit 0
+        ok_cfg = self.ep_dir / "03_final_export" / "export_sfx_ok.json"
+        ok_cfg.write_text(
+            json.dumps(
+                {
+                    "output_name": "03_final_export/out_sfx.mp4",
+                    "clips": [{"path": "02_raw_clips/s1.mp4"}],
+                    "sfx": [
+                        {
+                            "path": "02_raw_clips/hit.wav",
+                            "at_s": 0.5,
+                            "volume_db": -6,
+                            "license": "CC0 procedural test tone",
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        with contextlib.redirect_stdout(io.StringIO()):
+            rc_ok = es.main(["export", "--config", str(ok_cfg), "--no-nvenc"])
+        self.assertEqual(rc_ok, 0)
+        self.assertTrue((self.ep_dir / "03_final_export" / "out_sfx.mp4").is_file())
+
 
 if __name__ == "__main__":
     unittest.main()

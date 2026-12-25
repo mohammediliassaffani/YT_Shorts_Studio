@@ -208,6 +208,9 @@ def write_ass_file(ass_path: Path, captions_cfg: dict[str, Any], title: str = "Y
     secondary_margin_v = int(captions_cfg.get("secondary_margin_v", 455))
     primary_color = str(captions_cfg.get("primary_color") or "&H0026C8FF")
     secondary_color = str(captions_cfg.get("secondary_color") or "&H00FFFFFF")
+    speaker_b_color = str(captions_cfg.get("speaker_b_color") or "&H00FFF0B8")
+    punch_color = str(captions_cfg.get("punch_color") or "&H003888FF")
+    punch_size = primary_size + 14
     margin_l = int(captions_cfg.get("margin_l", 80))
     margin_r = int(captions_cfg.get("margin_r", 80))
 
@@ -225,6 +228,10 @@ def write_ass_file(ass_path: Path, captions_cfg: dict[str, Any], title: str = "Y
         "Alignment, MarginL, MarginR, MarginV, Encoding\n"
         f"Style: Primary,{font_name},{primary_size},{primary_color},&H00FFFFFF,&H00121218,&H80000000,"
         f"-1,0,0,0,100,100,0,0,1,6,3,2,{margin_l},{margin_r},{primary_margin_v},1\n"
+        f"Style: SpeakerB,{font_name},{primary_size},{speaker_b_color},&H00FFFFFF,&H00121218,&H80000000,"
+        f"-1,0,0,0,100,100,0,0,1,6,3,2,{margin_l},{margin_r},{primary_margin_v},1\n"
+        f"Style: Punch,{font_name},{punch_size},{punch_color},&H00FFFFFF,&H00121218,&H80000000,"
+        f"-1,0,0,0,100,100,0,0,1,7,4,2,{margin_l},{margin_r},{primary_margin_v},1\n"
         f"Style: Secondary,{font_name},{secondary_size},{secondary_color},&H00FFFFFF,&H00121218,&H80000000,"
         f"-1,0,0,0,100,100,0,0,1,5,2,2,{margin_l},{margin_r},{secondary_margin_v},1\n\n"
         "[Events]\n"
@@ -232,14 +239,21 @@ def write_ass_file(ass_path: Path, captions_cfg: dict[str, Any], title: str = "Y
     )
 
     lines_cfg = captions_cfg.get("lines") or []
+    default_pop = bool(captions_cfg.get("pop_in", False))
     events: list[str] = []
     for item in lines_cfg:
         start = format_ass_time(float(item["start"]))
         end = format_ass_time(float(item["end"]))
         primary = str(item.get("primary") or "").replace("\n", r"\N").strip()
         secondary = str(item.get("secondary") or "").replace("\n", r"\N").strip()
+        style = str(item.get("style") or "Primary").strip()
+        if style not in ("Primary", "SpeakerB", "Punch"):
+            style = "Primary"
+        pop = bool(item.get("pop", default_pop))
         if primary:
-            events.append(f"Dialogue: 1,{start},{end},Primary,,0,0,0,,{primary}")
+            if pop:
+                primary = r"{\fscx88\fscy88\t(0,80,\fscx105\fscy105)\t(80,150,\fscx100\fscy100)}" + primary
+            events.append(f"Dialogue: 1,{start},{end},{style},,0,0,0,,{primary}")
         if secondary:
             events.append(f"Dialogue: 0,{start},{end},Secondary,,0,0,0,,{secondary}")
 
@@ -354,10 +368,12 @@ def cmd_export(args: argparse.Namespace) -> int:
         print(f"[BLOCKED] {exc}", file=sys.stderr)
         return 2
 
-    # Validate optional audio beds BEFORE running FFmpeg
+    # Validate optional audio beds & timestamped SFX cues BEFORE running FFmpeg
     ambience_cfg = cfg.get("ambience")
     music_cfg = cfg.get("music")
+    sfx_list = cfg.get("sfx") or []
     bed_inputs: list[tuple[str, Path, float]] = []
+    sfx_inputs: list[tuple[Path, float, float]] = []
     try:
         if ambience_cfg:
             amb_path = _validate_licensed_bed(ambience_cfg, "ambience", episode_dir)
@@ -365,6 +381,16 @@ def cmd_export(args: argparse.Namespace) -> int:
         if music_cfg:
             mus_path = _validate_licensed_bed(music_cfg, "music", episode_dir)
             bed_inputs.append(("music", mus_path, float(music_cfg.get("volume_db", -20.0))))
+        if sfx_list:
+            if not isinstance(sfx_list, list):
+                raise ValueError("'sfx' must be a list of licensed sound-effect cues.")
+            for sfx_i, sfx_item in enumerate(sfx_list):
+                if not isinstance(sfx_item, dict):
+                    raise ValueError(f"'sfx[{sfx_i}]' must be an object.")
+                sfx_path = _validate_licensed_bed(sfx_item, f"sfx[{sfx_i}]", episode_dir)
+                at_s = max(0.0, float(sfx_item.get("at_s", 0.0)))
+                vol_db = float(sfx_item.get("volume_db", -8.0))
+                sfx_inputs.append((sfx_path, at_s, vol_db))
     except (ValueError, FileNotFoundError) as exc:
         print(f"[BLOCKED] {exc}", file=sys.stderr)
         return 2
@@ -402,6 +428,16 @@ def cmd_export(args: argparse.Namespace) -> int:
             print(f"[ERROR] Trims leave no usable frames for {raw_rel} (start={trim_start}, end={eff_end}).", file=sys.stderr)
             return 2
 
+        zoom_start = float(item.get("zoom_start", 1.0))
+        zoom_end = float(item.get("zoom_end", zoom_start))
+        zoom_y = float(item.get("zoom_y", 0.38))
+        if not (1.0 <= zoom_start <= 2.0) or not (1.0 <= zoom_end <= 2.0):
+            print(
+                f"[ERROR] zoom_start ({zoom_start}) and zoom_end ({zoom_end}) must be in [1.0, 2.0] for {raw_rel}.",
+                file=sys.stderr,
+            )
+            return 2
+
         resolved_clips.append(
             {
                 "rel": raw_rel,
@@ -410,6 +446,9 @@ def cmd_export(args: argparse.Namespace) -> int:
                 "eff_end": eff_end,
                 "dur": dur,
                 "join": join_type,
+                "zoom_start": zoom_start,
+                "zoom_end": zoom_end,
+                "zoom_y": zoom_y,
             }
         )
 
@@ -435,10 +474,25 @@ def cmd_export(args: argparse.Namespace) -> int:
             return 2
 
         clip_len = v_end - v_start
-        v_chain = (
-            f"[{i}:v]fps={fps},trim=start={v_start:.6f}:end={v_end:.6f},"
-            f"setpts=PTS-STARTPTS[v{i}]"
-        )
+        z_st = clip["zoom_start"]
+        z_en = clip["zoom_end"]
+        z_y = clip["zoom_y"]
+        if z_st != 1.0 or z_en != 1.0:
+            n_frames = max(1, int(round(clip_len * fps)))
+            v_chain = (
+                f"[{i}:v]fps={fps},trim=start={v_start:.6f}:end={v_end:.6f},"
+                f"setpts=PTS-STARTPTS,"
+                f"scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,"
+                f"crop={width}:{height},"
+                f"zoompan=z='{z_st:.4f}+({z_en - z_st:.4f})*min(1,on/{n_frames})':"
+                f"x='iw/2-(iw/zoom/2)':y='ih*{z_y:.3f}-(ih/zoom*{z_y:.3f})':"
+                f"d=1:s={width}x{height}:fps={fps},setpts=PTS-STARTPTS[v{i}]"
+            )
+        else:
+            v_chain = (
+                f"[{i}:v]fps={fps},trim=start={v_start:.6f}:end={v_end:.6f},"
+                f"setpts=PTS-STARTPTS[v{i}]"
+            )
         a_filters = [
             f"aformat=sample_rates=48000:channel_layouts=stereo",
             f"atrim=start={v_start:.6f}:end={v_end:.6f}",
@@ -484,19 +538,31 @@ def cmd_export(args: argparse.Namespace) -> int:
     run_ffmpeg(cmd_join, cwd=episode_dir)
     work_rel = joined_rel
 
-    # Step B: Mix optional licensed ambience/music beds (normalize=0 preserves voice level)
-    if bed_inputs:
+    # Step B: Mix optional licensed ambience/music beds and timestamped SFX (normalize=0 preserves voice level)
+    if bed_inputs or sfx_inputs:
         mixed_rel = "03_final_export/_tmp_mixed.mkv"
         temp_files.append(episode_dir / mixed_rel)
         cmd_mix = [ffmpeg, "-y", "-hide_banner", "-i", work_rel]
         mix_filters: list[str] = []
         mix_labels: list[str] = ["[0:a]"]
-        for idx, (_, bed_path, vol_db) in enumerate(bed_inputs, start=1):
+        next_idx = 1
+        for _, bed_path, vol_db in bed_inputs:
             cmd_mix.extend(["-stream_loop", "-1", "-i", str(bed_path)])
             mix_filters.append(
-                f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol_db}dB[b{idx}]"
+                f"[{next_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={vol_db}dB[b{next_idx}]"
             )
-            mix_labels.append(f"[b{idx}]")
+            mix_labels.append(f"[b{next_idx}]")
+            next_idx += 1
+        for sfx_path, at_s, vol_db in sfx_inputs:
+            delay_ms = int(round(at_s * 1000.0))
+            cmd_mix.extend(["-i", str(sfx_path)])
+            delay_part = f"adelay={delay_ms}|{delay_ms}," if delay_ms > 0 else ""
+            mix_filters.append(
+                f"[{next_idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+                f"{delay_part}volume={vol_db}dB[s{next_idx}]"
+            )
+            mix_labels.append(f"[s{next_idx}]")
+            next_idx += 1
         mix_filters.append(
             f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0[aout]"
         )
@@ -515,7 +581,9 @@ def cmd_export(args: argparse.Namespace) -> int:
                 mixed_rel,
             ]
         )
-        print(f"[2/4] Mixing {len(bed_inputs)} licensed audio bed(s) -> {mixed_rel}")
+        print(
+            f"[2/4] Mixing {len(bed_inputs)} bed(s) + {len(sfx_inputs)} SFX cue(s) -> {mixed_rel}"
+        )
         run_ffmpeg(cmd_mix, cwd=episode_dir)
         work_rel = mixed_rel
     else:
