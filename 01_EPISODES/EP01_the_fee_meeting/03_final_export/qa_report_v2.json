@@ -3,7 +3,7 @@
   "video": "01_EPISODES/EP01_the_fee_meeting/03_final_export/EP01_the_fee_meeting_v2_final.mp4",
   "overall_status": "PASS",
   "failed_checks": [],
-  "human_approved": null,
+  "human_approved": true,
   "warnings": [
     "Human visual check required on review_frames: verify character traits (hair, outfit, props) with yes/no questions and listen to audio without captions."
   ],
