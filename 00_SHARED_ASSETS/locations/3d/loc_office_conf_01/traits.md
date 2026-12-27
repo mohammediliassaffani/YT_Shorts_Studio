@@ -1,8 +1,8 @@
 # Modern Corporate Conference Room (`loc_office_conf_01`) — Locked Traits (`3d`)
 
 - **Style Preset:** `3d` (`Stylized 3D animated film, soft global illumination, expressive faces.`)
-- **Status:** `PLANNED_PENDING_L4`
-- **Plate PNG:** `00_SHARED_ASSETS/locations/3d/loc_office_conf_01/plate.png` *(pending L4 selection)*
+- **Status:** `APPROVED_IN_LIBRARY` *(Nano Banana 3, `$0` Google Flow UI)*
+- **Plate PNG:** `00_SHARED_ASSETS/locations/3d/loc_office_conf_01/plate.png`
 - **Negative Guardrails:** Zero people, zero readable text on whiteboards, walls, monitors, or signs; never turn photorealistic live-action or 2D anime.
 
 ## Verbatim Location Block

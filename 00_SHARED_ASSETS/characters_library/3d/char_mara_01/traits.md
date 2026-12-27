@@ -1,8 +1,8 @@
 # Mara (`char_mara_01`) — Locked Traits (`3d`)
 
 - **Style Preset:** `3d` (`Stylized 3D animated film, soft global illumination, expressive faces.`)
-- **Status:** `PLANNED_PENDING_L4`
-- **Master PNG:** `00_SHARED_ASSETS/characters_library/3d/char_mara_01/master.png` *(pending L4 selection)*
+- **Status:** `APPROVED_IN_LIBRARY` *(Nano Banana 3, `$0` Google Flow UI)*
+- **Master PNG:** `00_SHARED_ASSETS/characters_library/3d/char_mara_01/master.png`
 - **Main Color:** Cobalt blue
 - **Signature Outfit & Prop:** Tailored cobalt-blue blazer over crisp white crew-neck blouse, dark charcoal trousers, slim matte-black rectangular glasses
 - **Negative Guardrails:** Never remove glasses, never swap blazer color, never turn photorealistic live-action or 2D anime.

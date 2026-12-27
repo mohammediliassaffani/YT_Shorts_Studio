@@ -1,0 +1,29 @@
+{
+  "episode": "EP01_the_fee_meeting",
+  "style_preset": "3d",
+  "audience": "not_made_for_kids",
+  "audience_reason": "",
+  "ai_labels": {
+    "youtube_shorts": false,
+    "instagram_reels": false,
+    "facebook_reels": false,
+    "tiktok": false
+  },
+  "written_ai_disclosure_in_bio_and_desc": true,
+  "ai_label_reason": "Stylized 3D animated office comedy (clearly non-realistic); written AI disclosure included in description and bio.",
+  "story_distinctness_note": "First Surcharge Labs office comedy pilot featuring Mara and Doug inventing a fee for asking about fees inside a glass conference room.",
+  "no_unconsented_likeness_or_voice": true,
+  "audio_licenses": [
+    {
+      "source": "Gemini Omni 1.2 Flash native English dialogue and office room tone (Google Flow)",
+      "license": "Google AI Pro / Flow Terms (zero commercial music tracks)",
+      "ai_music": false
+    },
+    {
+      "source": "00_SHARED_ASSETS/sfx/office_room_tone_cc0.wav",
+      "license": "Generated locally via FFmpeg anoisesrc (100% original / CC0-equivalent)",
+      "ai_music": false
+    }
+  ],
+  "ai_provenance_preserved": true
+}

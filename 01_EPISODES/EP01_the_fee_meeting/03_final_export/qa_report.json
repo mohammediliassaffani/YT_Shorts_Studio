@@ -1,0 +1,112 @@
+{
+  "timestamp": "2026-12-24T23:46:03Z",
+  "video": "01_EPISODES/EP01_the_fee_meeting/03_final_export/EP01_the_fee_meeting_final.mp4",
+  "overall_status": "PASS",
+  "failed_checks": [],
+  "human_approved": null,
+  "warnings": [
+    "Human visual check required on review_frames: verify character traits (hair, outfit, props) with yes/no questions and listen to audio without captions."
+  ],
+  "review_frames": [
+    "01_EPISODES/EP01_the_fee_meeting/03_final_export/qa_frames/frame_start.png",
+    "01_EPISODES/EP01_the_fee_meeting/03_final_export/qa_frames/frame_middle.png",
+    "01_EPISODES/EP01_the_fee_meeting/03_final_export/qa_frames/frame_end.png"
+  ],
+  "checks": {
+    "size_fps_codec": {
+      "pass": true,
+      "measured": {
+        "width": 1080,
+        "height": 1920,
+        "fps": 24.0,
+        "codec": "h264",
+        "pix_fmt": "yuv420p"
+      },
+      "rule": "1080x1920, 24 fps, h264/yuv420p",
+      "detail": "OK"
+    },
+    "length_and_frames": {
+      "pass": true,
+      "measured": {
+        "duration_s": 17.25,
+        "actual_frames": 414,
+        "planned_frames": 414
+      },
+      "rule": "duration in [15.0, 60.0]s, |actual_frames - planned_frames| <= 1",
+      "detail": "OK"
+    },
+    "loudness_and_peak": {
+      "pass": true,
+      "measured": {
+        "integrated_lufs": -14.2,
+        "true_peak_dbfs": -1.5
+      },
+      "rule": "-14.0 +/- 0.5 LUFS, true peak <= -1.0 dBFS",
+      "detail": "OK"
+    },
+    "opening_level": {
+      "pass": true,
+      "measured": {
+        "opening_0_1s_mean_db": -16.2
+      },
+      "rule": "0-1s mean volume > -35.0 dB",
+      "detail": "OK"
+    },
+    "first_speech": {
+      "pass": true,
+      "measured": {
+        "audio_onset_s": 0.0,
+        "ass_first_cue_s": 0.05,
+        "speech_source": "EP01_the_fee_meeting_final.mp4"
+      },
+      "rule": "First speech <= 0.5s (silencedetect -35dB & ASS earliest cue)",
+      "detail": "OK"
+    },
+    "black_or_frozen": {
+      "pass": true,
+      "measured": {
+        "black_segments": [],
+        "frozen_segments": []
+      },
+      "rule": "No black segments > 0.2s and no frozen segments > 1.0s",
+      "detail": "OK"
+    },
+    "captions": {
+      "pass": true,
+      "measured": {
+        "total_cues": 9,
+        "earliest_start_s": 0.05,
+        "used_styles": [
+          "Primary"
+        ],
+        "issues": []
+      },
+      "rule": "Safe zone MarginL/R>=60, MarginV in [340,1500], no same-layer overlaps, end<=duration+0.25s",
+      "detail": "OK"
+    },
+    "reels_limits": {
+      "pass": true,
+      "measured": {
+        "size_mb": 23.95,
+        "video_mbps": 11.45,
+        "reels_copy": {
+          "file": "EP01_the_fee_meeting_final_reels.mp4",
+          "size_bytes": 24971508,
+          "video_bps": 11446554,
+          "audio_bps": 126914
+        }
+      },
+      "rule": "< 300 MB, video <= 25 Mbps (Reels copy audio ~128 kbps)",
+      "detail": "OK"
+    },
+    "style_and_ai_label": {
+      "pass": true,
+      "measured": {
+        "style_preset": "3d",
+        "ai_label": false
+      },
+      "rule": "style_preset in (realistic, anime, 3d); realistic requires ai_label=true",
+      "detail": "OK"
+    }
+  }
+}

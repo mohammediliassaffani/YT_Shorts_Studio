@@ -46,11 +46,11 @@
 ## `char_mara_01` (Mara)
 - **ID:** `char_mara_01`
 - **Name:** Mara
-- **Status:** `PLANNED_PENDING_L4`
+- **Status:** `APPROVED_IN_LIBRARY` *(Nano Banana 3, `$0` Google Flow UI)*
 - **Style Preset:** `3d`
 - **Track:** `3d_animation`
 - **Style:** Stylized 3D animated film, soft global illumination, expressive faces (adult office satire, NOT made for kids)
-- **Master PNG:** `00_SHARED_ASSETS/characters_library/3d/char_mara_01/master.png` *(pending L4 generation & selection)*
+- **Master PNG:** `00_SHARED_ASSETS/characters_library/3d/char_mara_01/master.png`
 - **Traits File:** `00_SHARED_ASSETS/characters_library/3d/char_mara_01/traits.md`
 - **Voice Profile:** Calm, dry-humored late-20s adult English female voice (US/Tier-1 neutral, ~2.4 wps)
 - **Appears In:** `EP01_the_fee_meeting`
@@ -60,11 +60,11 @@
 ## `char_doug_01` (Doug)
 - **ID:** `char_doug_01`
 - **Name:** Doug
-- **Status:** `PLANNED_PENDING_L4`
+- **Status:** `APPROVED_IN_LIBRARY` *(Nano Banana 3, `$0` Google Flow UI)*
 - **Style Preset:** `3d`
 - **Track:** `3d_animation`
 - **Style:** Stylized 3D animated film, soft global illumination, expressive faces (adult office satire, NOT made for kids)
-- **Master PNG:** `00_SHARED_ASSETS/characters_library/3d/char_doug_01/master.png` *(pending L4 generation & selection)*
+- **Master PNG:** `00_SHARED_ASSETS/characters_library/3d/char_doug_01/master.png`
 - **Traits File:** `00_SHARED_ASSETS/characters_library/3d/char_doug_01/traits.md`
 - **Voice Profile:** Overly enthusiastic, slick early-40s adult English male manager voice (US/Tier-1 neutral, ~2.5 wps)
 - **Appears In:** `EP01_the_fee_meeting`

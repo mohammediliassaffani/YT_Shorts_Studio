@@ -1,0 +1,179 @@
+{
+  "episode": "EP01_the_fee_meeting",
+  "style_preset": "3d",
+  "ai_label": false,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "min_duration_s": 15.0,
+  "audio_offset_ms": 0,
+  "make_reels_copy": true,
+  "output_name": "03_final_export/EP01_the_fee_meeting_v2_final.mp4",
+  "reels_output_name": "03_final_export/EP01_the_fee_meeting_v2_final_reels.mp4",
+  "clips": [
+    {
+      "path": "02_raw_clips/v2/v2_01_hook_doug.mp4",
+      "trim_start": 0.0,
+      "trim_end": 0.50,
+      "join": "start"
+    },
+    {
+      "path": "02_raw_clips/v2/v2_02_mara_chair.mp4",
+      "trim_start": 0.50,
+      "trim_end": 0.75,
+      "join": "cut"
+    },
+    {
+      "path": "02_raw_clips/v2/v2_03_doug_bigger.mp4",
+      "trim_start": 0.0,
+      "trim_end": 2.125,
+      "join": "cut",
+      "zoom_start": 1.0,
+      "zoom_end": 1.08,
+      "zoom_y": 0.35
+    },
+    {
+      "path": "02_raw_clips/v2/v2_04_mara_idea.mp4",
+      "trim_start": 0.25,
+      "trim_end": 1.50,
+      "join": "cut"
+    },
+    {
+      "path": "02_raw_clips/v2/v2_05_doug_promoted.mp4",
+      "trim_start": 0.125,
+      "trim_end": 1.125,
+      "join": "cut"
+    },
+    {
+      "path": "02_raw_clips/v2/v2_06_mara_raise.mp4",
+      "trim_start": 0.25,
+      "trim_end": 1.25,
+      "join": "cut"
+    },
+    {
+      "path": "02_raw_clips/v2/v2_07_doug_forty.mp4",
+      "trim_start": 0.0,
+      "trim_end": 0.75,
+      "join": "cut",
+      "zoom_start": 1.0,
+      "zoom_end": 1.07,
+      "zoom_y": 0.34
+    },
+    {
+      "path": "02_raw_clips/v2/v2_08_mara_4thwall.mp4",
+      "trim_start": 0.50,
+      "trim_end": 0.75,
+      "join": "cut",
+      "zoom_start": 1.0,
+      "zoom_end": 1.18,
+      "zoom_y": 0.35
+    }
+  ],
+  "ambience": {
+    "path": "../../00_SHARED_ASSETS/sfx/office_room_tone_cc0.wav",
+    "volume_db": -26.0,
+    "license": "Generated locally via FFmpeg anoisesrc (100% original / CC0-equivalent)"
+  },
+  "music": null,
+  "loudness": {
+    "I": -14.0,
+    "TP": -1.5,
+    "LRA": 11.0
+  },
+  "captions": {
+    "output_ass": "03_final_export/captions_v2.ass",
+    "font_name": "Arial",
+    "primary_size": 70,
+    "primary_margin_v": 470,
+    "primary_color": "&H0026C8FF",
+    "speaker_b_color": "&H00FFF0B8",
+    "punch_color": "&H003888FF",
+    "pop_in": true,
+    "lines": [
+      {
+        "start": 0.15,
+        "end": 0.85,
+        "style": "Punch",
+        "primary": "NEW FEE!"
+      },
+      {
+        "start": 0.95,
+        "end": 2.15,
+        "style": "Primary",
+        "primary": "Nobody leaves"
+      },
+      {
+        "start": 2.18,
+        "end": 3.35,
+        "style": "Primary",
+        "primary": "until we invent a new fee!"
+      },
+      {
+        "start": 3.65,
+        "end": 4.30,
+        "style": "SpeakerB",
+        "primary": "Doug..."
+      },
+      {
+        "start": 4.55,
+        "end": 6.10,
+        "style": "SpeakerB",
+        "primary": "we already charge for the chair."
+      },
+      {
+        "start": 6.30,
+        "end": 7.80,
+        "style": "Primary",
+        "primary": "THINK BIGGER!"
+      },
+      {
+        "start": 8.30,
+        "end": 9.10,
+        "style": "SpeakerB",
+        "primary": "A fee..."
+      },
+      {
+        "start": 9.12,
+        "end": 10.20,
+        "style": "SpeakerB",
+        "primary": "for asking about fees?"
+      },
+      {
+        "start": 10.50,
+        "end": 11.45,
+        "style": "Primary",
+        "primary": "GENIUS!"
+      },
+      {
+        "start": 11.55,
+        "end": 12.90,
+        "style": "Primary",
+        "primary": "You're promoted!"
+      },
+      {
+        "start": 13.20,
+        "end": 13.85,
+        "style": "SpeakerB",
+        "primary": "Great!"
+      },
+      {
+        "start": 13.90,
+        "end": 15.40,
+        "style": "SpeakerB",
+        "primary": "How much is the raise?"
+      },
+      {
+        "start": 15.65,
+        "end": 17.10,
+        "style": "Primary",
+        "primary": "That's a fee question."
+      },
+      {
+        "start": 17.30,
+        "end": 18.75,
+        "style": "Punch",
+        "primary": "FORTY DOLLARS."
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 # EP01_the_fee_meeting — Pilot Production Pack (`3d` Office Comedy)
 
 - **Audit Status:** `PLANNED` *(pre-generation — never `PASS` until `qa_gate.py` measures final MP4)*
-- **Series:** Fictional Company Office Comedy (working company name: `TBD` — FeeCorp / Surcharge Labs / VexCo)
+- **Series:** Fictional Company Office Comedy — **`Surcharge Labs`** *(verified unused as a company/YouTube channel; bio: `"Inside Surcharge Labs — where every meeting costs extra. Animated with AI tools."`)*
 - **Style Preset:** `3d` (`Stylized 3D animated film, soft global illumination, expressive faces.`)
 - **Audience:** `not_made_for_kids` (general audience, ages 18–45, Tier-1 US/UK/CA/AU focus)
 - **AI Disclosure:**
@@ -12,13 +12,15 @@
 
 ---
 
-## Phase 0 — Smart Engine Selector Table (Approved)
+## Phase 0 — Smart Engine Selector Table (Dual `$0.00` A/B Test Approved)
 
-| Layer | Selected Engine | Settings | GCP API Cost | Est. Colab CU |
-| :--- | :--- | :--- | :---: | :---: |
-| **Image (Masters & Keyframes)** | **FLUX 3 Image Klein** (Colab Pro L4) | `864x1536`, `16` steps, up to 10 refs | `$0.00` | `~0.5 CU` (Batch 1: 10 imgs) |
-| **Video + Synced English Audio** | **LTX-2.5 Distilled FP8** (Colab Pro A100) | `576x1024`, `24 fps`, `241f + 241f`, `ref_strength=1.0` | `$0.00` | `~1.0–1.5 CU` (2 clips + rerolls) |
-| **Export & QA** | **Local FFmpeg NVENC + `qa_gate.py`** | `1080x1920`, `24 fps`, `-14 LUFS` | `$0.00` | `0 CU` |
+| Route | Image Engine | Video + Synced English Audio | GCP API Cost | Notes |
+| :--- | :--- | :--- | :---: | :--- |
+| **Route A — Google Free UI (AI Studio / Flow)** | **Nano Banana 3** (`9:16`, `0` Flow credits / Pro daily quota) | **Gemini Omni 1.2 Flash** (Flow `360p` = `10` cr + **FREE `0`-credit `1080p` upscale**) | **`$0.00`** | Zero Colab CU burn; embeds C2PA/SynthID metadata (safe) |
+| **Route B — Colab Pro Automated** | **FLUX 3 Image Klein** (L4, `864x1536`, `16` steps, up to 10 refs) | **LTX-2.5 Distilled FP8** (A100, `576x1024`, `24 fps`, `241f + 241f`, `ref_strength=1.0`) | **`$0.00`** | `~0.5 CU` L4 Batch 1 + `~1.0–1.5 CU` A100 |
+| **Export & QA (Both Routes)** | — | **Local FFmpeg NVENC + `qa_gate.py`** (`1080x1920`, `24 fps`, `-14 LUFS`) | **`$0.00`** | `0 CU` |
+
+> **Cross-Engine A/B Interoperability:** Approved Nano Banana 3 PNGs saved in `01_refs/` can feed directly into **both** **Gemini Omni 1.2 Flash** (Flow UI) AND **LTX-2.5** (Colab A100) for a fair apples-to-apples comparison!
 
 ---
 
@@ -82,7 +84,7 @@ Continuous unbroken shot from the exact starting frame, locked camera angle and 
 ## Packaging & Publish Metadata (Draft — `PLANNED`)
 - **Title (<60 chars):** `When Your Boss Invents a Fee for Asking About Fees`
 - **Description:**
-  `Every meeting at [COMPANY_NAME] costs extra. Which coworker acts just like Doug?`
+  `Every meeting at Surcharge Labs costs extra. Which coworker acts just like Doug?`
   `Animated with AI tools.`
   `#OfficeHumor #CorporateLife #WorkplaceComedy #AnimatedShorts #WorkLife`
 - **Settings (All 4 Platforms):**
@@ -93,3 +95,52 @@ Continuous unbroken shot from the exact starting frame, locked camera angle and 
   - LTX Written Disclosure (`[O10]`): **`true`** (`"Animated with AI tools."` in description + channel bio)
   - Music Tracks: **None (`0`)**
   - Upload Copy: same clean `~20s` `1080x1920 @ 24 fps` master across YT Shorts, IG Reels, FB Reels & TikTok (`*_reels.mp4` for IG API if automated later).
+
+---
+
+## Option B (Free Google UI — `$0.00` API): Nano Banana 3 & Gemini Omni 1.2 Flash Copy-Paste Prompts
+
+> **Save location:** Put Nano Banana 3 PNGs into `01_EPISODES/EP01_the_fee_meeting/01_refs/` and Omni 1.2 Flash MP4s into `01_EPISODES/EP01_the_fee_meeting/02_raw_clips/`.
+> **Note:** Uses Google AI Studio / Google Flow **FREE UI quotas** (`$0.00` from the `$100` paid API credits). Both tools embed C2PA/SynthID provenance (safe; keep enabled).
+
+### Step 1 — Nano Banana 3 (`9:16` Vertical, Google AI Studio or Flow UI)
+
+1. **`01_mara_master.png`** *(no ref needed)*:
+```text
+Stylized 3D animated film, soft global illumination, expressive faces. Medium close-up waist-up front-facing character portrait against a clean, softly lit neutral light-gray studio background. Mara, a stylized 3D animated woman in her late 20s with warm expressive dark eyes, sleek dark-brown chin-length bob hair with a side part, slim matte-black rectangular glasses, wearing a tailored cobalt-blue blazer over a crisp white crew-neck blouse and dark charcoal trousers, calm dry-humored expression. Even studio lighting, crisp silhouette, clean 3D shading, zero text, zero logos, vertical 9:16.
+```
+
+2. **`02_doug_master.png`** *(no ref needed)*:
+```text
+Stylized 3D animated film, soft global illumination, expressive faces. Medium close-up waist-up front-facing character portrait against a clean, softly lit neutral light-gray studio background. Doug, a stylized 3D animated man in his early 40s with a boxy jaw, neat slicked-back sandy-brown hair with subtle silver temples, thick expressive eyebrows, wearing a burgundy knit sweater-vest over a light-gray collared button-down shirt, a slightly crooked mustard-gold tie, and a blank blue lanyard badge clipped to his chest with no readable text, overly enthusiastic wide grin. Even studio lighting, crisp silhouette, clean 3D shading, zero text, zero logos, vertical 9:16.
+```
+
+3. **`03_office_room.png`** *(no ref needed)*:
+```text
+Stylized 3D animated film, soft global illumination. A modern glass-walled corporate conference room in stylized 3D animation, warm soft daylight streaming through horizontal window blinds, a clean pale-wood conference table in the center foreground, minimalist gray ergonomic chairs, muted gray-and-teal acoustic wall panels, a lush potted ficus plant in the corner, completely empty of people, zero readable text on whiteboards or walls, vertical 9:16.
+```
+
+4. **`04_ep01_start.png`** *(attach: **Image 1** = `01_mara_master.png`, **Image 2** = `02_doug_master.png`, **Image 3** = `03_office_room.png`)*:
+```text
+Stylized 3D animated film, soft global illumination, expressive faces. Medium close-up two-shot from the waist up, eye-level camera, shallow depth of field. On the left stands Mara (Image 1), wearing her exact dark-brown chin-length bob hair, slim matte-black rectangular glasses, tailored cobalt-blue blazer, white crew-neck blouse, and dark charcoal trousers, with a calm dry-humored expression. On the right stands Doug (Image 2), with his exact boxy jaw, slicked-back sandy-brown hair with silver temples, burgundy knit sweater-vest, light-gray button-down shirt, slightly crooked mustard-gold tie, and blank blue lanyard badge with no text, beaming with an overly enthusiastic wide grin. Place both standing comfortably side-by-side in the modern glass-walled corporate conference room matching Image 3 (warm daylight blinds, muted gray-and-teal acoustic panels, pale-wood table edge softly blurred). Zero readable text, vertical 9:16.
+```
+
+### Step 2 — Gemini Omni 1.2 Flash (Google Flow UI: `9:16`, `10s`, `360p` = 10 credits + FREE `0`-credit `1080p` upscale)
+
+*(Strict <= 6-image cap: attach only **3 refs** per clip!)*
+
+1. **`omni_01_setup.mp4` (`10s`)** — Attach:
+   - `[location_style_image_0]` = `04_ep01_start.png`
+   - `[character_0_image_0]` = `01_mara_master.png`
+   - `[character_1_image_0]` = `02_doug_master.png`
+```text
+Stylized 3D animated film, soft global illumination, expressive faces, vertical 9:16. Static eye-level medium two-shot inside the modern glass-walled corporate conference room from [location_style_image_0]. On the left is Mara from [character_0_image_0] (dark-brown bob, matte-black rectangular glasses, cobalt-blue blazer, white blouse). On the right is Doug from [character_1_image_0] (slicked-back sandy-brown hair with silver temples, burgundy knit sweater-vest, light-gray shirt, slightly crooked mustard-gold tie, blank blue lanyard badge with no text). Audible office air-conditioning hum and subtle chair creak begin immediately at 0.0s. After a 0.5s beat, ONLY Doug leans eagerly toward Mara and speaks in an overly enthusiastic, slick adult American English male voice: "Nobody leaves this room until we invent a new fee." Doug closes his mouth grinning; ONLY Mara replies in a calm, dry deadpan adult American English female voice while Doug stays silent: "Doug, we already charge customers for the chair." Doug's grin widens excitedly and he says alone: "Think bigger." Hold silently for 0.8s at the end. No music, no on-screen text, no captions. 100% 1:1 consistency lock with [location_style_image_0], [character_0_image_0], and [character_1_image_0] for faces, glasses, outfits, colors, and room decor.
+```
+
+2. **`omni_02_punchline.mp4` (`10s`)** — First extract `clip1_last_frame.png` from `omni_01_setup.mp4` (or use `04_ep01_start.png`), then attach:
+   - `[location_style_image_0]` = `clip1_last_frame.png` (or `04_ep01_start.png`)
+   - `[character_0_image_0]` = `01_mara_master.png`
+   - `[character_1_image_0]` = `02_doug_master.png`
+```text
+Continuous unbroken shot from the exact framing of [location_style_image_0], static locked eye-level camera, stylized 3D animated film, soft global illumination, vertical 9:16. Mara from [character_0_image_0] remains on the left; Doug from [character_1_image_0] remains on the right. Subtle office room tone continues uninterrupted. ONLY Mara raises one eyebrow and asks in a dry, deadpan adult American English female voice while Doug stays silent: "A fee for asking about fees?" ONLY Doug beams with proud delight while Mara stays silent: "That is beautiful. You are promoted." Mara perks up slightly and asks alone: "Great! How much is the raise?" Doug freezes into a warm unblinking corporate smile and answers alone: "That sounds like a question about fees. Forty dollars." Mara stares at Doug in stunned deadpan silence for a 1.0s reaction hold while Doug keeps smiling happily. No music, no on-screen text, no captions. 100% 1:1 consistency lock with [location_style_image_0], [character_0_image_0], and [character_1_image_0] for faces, glasses, outfits, colors, and room decor.
+```

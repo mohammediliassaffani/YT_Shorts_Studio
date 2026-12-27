@@ -1,0 +1,121 @@
+{
+  "episode": "EP01_the_fee_meeting",
+  "style_preset": "3d",
+  "ai_label": false,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "min_duration_s": 15.0,
+  "audio_offset_ms": 0,
+  "make_reels_copy": true,
+  "output_name": "03_final_export/EP01_the_fee_meeting_final.mp4",
+  "reels_output_name": "03_final_export/EP01_the_fee_meeting_final_reels.mp4",
+  "clips": [
+    {
+      "path": "02_raw_clips/omni_01_setup.mp4",
+      "trim_start": 0.0,
+      "trim_end": 1.625,
+      "join": "start"
+    },
+    {
+      "path": "02_raw_clips/omni_02_chair.mp4",
+      "trim_start": 0.25,
+      "trim_end": 0.25,
+      "join": "cut"
+    },
+    {
+      "path": "02_raw_clips/omni_03_promoted.mp4",
+      "trim_start": 0.875,
+      "trim_end": 0.375,
+      "join": "cut"
+    },
+    {
+      "path": "02_raw_clips/omni_05_promoted.mp4",
+      "trim_start": 0.50,
+      "trim_end": 1.50,
+      "join": "cut"
+    },
+    {
+      "path": "02_raw_clips/omni_04_punchline.mp4",
+      "trim_start": 2.375,
+      "trim_end": 0.125,
+      "join": "cut"
+    },
+    {
+      "path": "02_raw_clips/Two_characters_speaking_in_office_cdc7835a_1080p.mp4",
+      "trim_start": 1.00,
+      "trim_end": 0.875,
+      "join": "cut"
+    },
+    {
+      "path": "02_raw_clips/omni_06_forty.mp4",
+      "trim_start": 1.00,
+      "trim_end": 0.0,
+      "join": "cut"
+    }
+  ],
+  "ambience": null,
+  "music": null,
+  "loudness": {
+    "I": -14.0,
+    "TP": -1.5,
+    "LRA": 11.0
+  },
+  "captions": {
+    "output_ass": "03_final_export/captions.ass",
+    "font_name": "Arial",
+    "primary_size": 68,
+    "secondary_size": 42,
+    "primary_margin_v": 470,
+    "secondary_margin_v": 400,
+    "primary_color": "&H0026C8FF",
+    "secondary_color": "&H00FFFFFF",
+    "lines": [
+      {
+        "start": 0.05,
+        "end": 2.30,
+        "primary": "Nobody leaves this room until we invent a new fee."
+      },
+      {
+        "start": 2.45,
+        "end": 4.40,
+        "primary": "Doug, we already charge for the chair."
+      },
+      {
+        "start": 4.50,
+        "end": 5.65,
+        "primary": "Think bigger."
+      },
+      {
+        "start": 6.00,
+        "end": 7.30,
+        "primary": "A fee for asking about fees?"
+      },
+      {
+        "start": 7.35,
+        "end": 8.45,
+        "primary": "That's brilliant!"
+      },
+      {
+        "start": 8.85,
+        "end": 9.90,
+        "primary": "You're promoted!"
+      },
+      {
+        "start": 10.65,
+        "end": 12.05,
+        "primary": "Great! How much is the raise?"
+      },
+      {
+        "start": 12.40,
+        "end": 14.15,
+        "primary": "That sounds like a fee question."
+      },
+      {
+        "start": 14.55,
+        "end": 15.95,
+        "primary": "That'll be forty dollars."
+      }
+    ]
+  }
+}
